@@ -1,0 +1,2896 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORA — AI Digital Insurance Platform | Твоя защита. Твоя свобода.</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Plus Jakarta Sans и Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nora: {
+                            bg: '#040B16',
+                            surface: '#091528',
+                            card: '#0D1D36',
+                            blue: '#38BDF8',
+                            softBlue: '#7DD3FC',
+                            pink: '#F472B6',
+                            magenta: '#EC4899',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(1deg)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(56, 189, 248, 0.25), 0 0 40px rgba(244, 114, 182, 0.1)' },
+                            '100%': { boxShadow: '0 0 32px rgba(56, 189, 248, 0.45), 0 0 60px rgba(244, 114, 182, 0.25)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040B16;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Эффект матового стекла */
+        .glass {
+            background: rgba(13, 29, 54, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(125, 211, 252, 0.14);
+        }
+
+        .glass-strong {
+            background: rgba(9, 21, 40, 0.88);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 20px 45px -15px rgba(56, 189, 248, 0.25), 0 0 25px rgba(244, 114, 182, 0.12);
+        }
+
+        /* Фирменные градиенты NORA */
+        .nora-gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 10%, #7DD3FC 55%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nora-btn-primary {
+            background: linear-gradient(135deg, #0284C7 0%, #38BDF8 50%, #EC4899 100%);
+            background-size: 200% 200%;
+            transition: all 0.4s ease;
+        }
+
+        .nora-btn-primary:hover {
+            background-position: 100% 50%;
+            box-shadow: 0 10px 30px -5px rgba(56, 189, 248, 0.5), 0 5px 20px -5px rgba(236, 72, 153, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Фоновые неоновые сферы */
+        .ambient-orb-1 {
+            position: fixed;
+            top: -120px;
+            left: -100px;
+            width: 480px;
+            height: 480px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(4, 11, 22, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-orb-2 {
+            position: fixed;
+            bottom: -150px;
+            right: -100px;
+            width: 520px;
+            height: 520px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.13) 0%, rgba(4, 11, 22, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040B16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A5F;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+
+        /* Печать полиса */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #policy-print-area, #policy-print-area * {
+                visibility: visible;
+            }
+            #policy-print-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #091528 !important;
+                color: #fff !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+    <!-- Фоновые градиентные свечения -->
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
+
+    <!-- Глобальный верхний DEMO-индикатор -->
+    <div class="relative z-40 bg-gradient-to-r from-sky-950/90 via-indigo-950/90 to-pink-950/80 border-b border-sky-400/20 px-4 py-1.5 text-center text-xs text-sky-200 flex items-center justify-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 font-semibold tracking-wider uppercase text-[10px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-ping"></span> DEMO PLATFORM
+        </span>
+        <span id="top-demo-notice">Демонстрационная версия платформы NORA. Расчёты, подписание ЭЦП и выпуск полисов работают в тестовом сценарии (₸).</span>
+    </div>
+
+    <!-- ШАПКА САЙТА (STICKY GLASS HEADER) -->
+    <header class="sticky top-0 z-40 glass-strong border-b border-sky-400/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5">
+                <!-- Логотип NORA -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-pink-500 p-[1.5px] shadow-lg shadow-sky-500/20 group-hover:shadow-pink-500/30 transition-all">
+                        <div class="w-full h-full bg-[#061021] rounded-[10px] flex items-center justify-center">
+                            <svg class="w-5 h-5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                                <path d="M9 12l2 2 4-4" stroke="#F472B6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-extrabold text-xl tracking-[0.18em] text-white flex items-center gap-1.5">
+                            NORA <span class="text-pink-400 text-xs">✦</span>
+                        </div>
+                        <div class="text-[10px] text-sky-300/75 tracking-widest uppercase font-medium">AI InsurTech</div>
+                    </div>
+                </button>
+
+                <!-- Десктопная навигация -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition" data-i18n="nav_home">Главная</button>
+                    
+                    <!-- Выпадающее меню продуктов -->
+                    <div class="relative group">
+                        <button onclick="navigateTo('home', 'products-section')" data-nav="product" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                            <span data-i18n="nav_products">Продукты</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 mt-2 w-72 rounded-2xl glass-strong shadow-2xl border border-sky-400/20 p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div id="header-products-dropdown" class="space-y-1">
+                                <!-- Заполняется через JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="navigateTo('calculator')" data-nav="calculator" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition" data-i18n="nav_calc">Калькулятор</button>
+                    <button onclick="startWizard()" data-nav="wizard" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition" data-i18n="nav_apply">Оформить онлайн</button>
+                    <button onclick="navigateTo('contacts')" data-nav="contacts" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5 transition" data-i18n="nav_contacts">Контакты</button>
+                </nav>
+
+                <!-- Правая панель: Переключатель языков + Личный кабинет -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <!-- Переключатель RU / KZ / EN -->
+                    <div class="flex items-center bg-slate-900/90 border border-sky-400/20 rounded-xl p-1 text-xs font-semibold">
+                        <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1 rounded-lg transition bg-sky-500/25 text-sky-300">RU</button>
+                        <button onclick="setLanguage('kz')" id="lang-kz" class="lang-btn px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white">KZ</button>
+                        <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white">EN</button>
+                    </div>
+
+                    <!-- Кнопка Личного кабинета -->
+                    <button onclick="navigateTo('cabinet')" class="relative flex items-center gap-2 px-4 py-2 rounded-xl glass border border-sky-400/30 hover:border-pink-400/50 text-sm font-semibold text-white transition group">
+                        <i data-lucide="user-check" class="w-4 h-4 text-sky-400 group-hover:text-pink-400 transition"></i>
+                        <span data-i18n="nav_cabinet">Кабинет</span>
+                        <span id="cabinet-badge" class="px-1.5 py-0.2 rounded-full text-[11px] bg-pink-500/30 text-pink-200 border border-pink-400/40">2</span>
+                    </button>
+                </div>
+
+                <!-- Мобильное меню (гамбургер) -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <div class="flex sm:hidden items-center bg-slate-900/90 border border-sky-400/20 rounded-lg p-0.5 text-[11px] font-bold">
+                        <button onclick="setLanguage('ru')" id="m-lang-ru" class="px-2 py-1 rounded-md bg-sky-500/25 text-sky-300">RU</button>
+                        <button onclick="setLanguage('kz')" id="m-lang-kz" class="px-2 py-1 rounded-md text-slate-400">KZ</button>
+                        <button onclick="setLanguage('en')" id="m-lang-en" class="px-2 py-1 rounded-md text-slate-400">EN</button>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="p-2.5 rounded-xl glass border border-sky-400/20 text-sky-300 hover:text-white focus:outline-none" aria-label="Меню">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden glass-strong border-t border-sky-400/15 px-4 pt-3 pb-5 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center gap-3">
+                <i data-lucide="home" class="w-4 h-4 text-sky-400"></i> <span data-i18n="nav_home">Главная</span>
+            </button>
+            <button onclick="navigateTo('home', 'products-section'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center gap-3">
+                <i data-lucide="shield" class="w-4 h-4 text-sky-400"></i> <span data-i18n="nav_products">Все 6 видов страхования</span>
+            </button>
+            <button onclick="navigateTo('calculator'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center gap-3">
+                <i data-lucide="calculator" class="w-4 h-4 text-pink-400"></i> <span data-i18n="nav_calc">AI-Калькулятор</span>
+            </button>
+            <button onclick="startWizard(); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center gap-3">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-sky-400"></i> <span data-i18n="nav_apply">Онлайн-оформление</span>
+            </button>
+            <button onclick="navigateTo('cabinet'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center justify-between">
+                <span class="flex items-center gap-3"><i data-lucide="user-check" class="w-4 h-4 text-pink-400"></i> <span data-i18n="nav_cabinet">Личный кабинет</span></span>
+                <span id="mobile-cabinet-badge" class="px-2 py-0.5 rounded-full text-xs bg-pink-500/20 text-pink-300">2</span>
+            </button>
+            <button onclick="navigateTo('contacts'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-sky-500/10 flex items-center gap-3">
+                <i data-lucide="phone-call" class="w-4 h-4 text-sky-400"></i> <span data-i18n="nav_contacts">Контакты</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР ПРИЛОЖЕНИЯ (SPA VIEWS) -->
+    <main class="relative z-10 min-h-[82vh]">
+
+        <!-- ========================================================= -->
+        <!-- 1. ГЛАВНАЯ СТРАНИЦА (HOME VIEW)                           -->
+        <!-- ========================================================= -->
+        <div id="view-home" class="spa-view">
+            <!-- HERO SECTION -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Левая колонка -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-sky-400/30 text-xs font-semibold text-sky-300">
+                            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-pink-400 animate-pulse"></span>
+                            <span data-i18n="hero_badge">AI-платформа цифрового страхования №1</span>
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                            <span class="nora-gradient-text" data-i18n="hero_title">Твоя защита. Твоя свобода.</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_subtitle">
+                            Интеллектуальная экосистема страхования NORA. Сравнивайте тарифы ведущих страховых партнёров, рассчитывайте стоимость за 15 секунд и оформляйте электронный полис с ЭЦП полностью онлайн.
+                        </p>
+
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <button onclick="startWizard()" class="w-full sm:w-auto nora-btn-primary text-white font-semibold px-7 py-4 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                                <span data-i18n="hero_cta_apply">Оформить полис онлайн</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="navigateTo('calculator')" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass border border-sky-400/30 hover:border-sky-300 text-white font-semibold flex items-center justify-center gap-2.5 text-sm sm:text-base transition">
+                                <i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i>
+                                <span data-i18n="hero_cta_calc">Рассчитать стоимость</span>
+                            </button>
+                        </div>
+
+                        <!-- Быстрые метрики доверия -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-white">100%</div>
+                                <div class="text-xs text-slate-400" data-i18n="stat_online">Онлайн без визита в офис</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-sky-300">24/7</div>
+                                <div class="text-xs text-slate-400" data-i18n="stat_ai">AI-помощник NORI</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-pink-400">6 <span class="text-sm font-normal text-slate-300" data-i18n="stat_lines">программ</span></div>
+                                <div class="text-xs text-slate-400" data-i18n="stat_currency">Расчёт в тенге (₸)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Интерактивная 3D/Glass карточка смарт-полиса NORA -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md animate-float">
+                            <!-- Свечение под карточкой -->
+                            <div class="absolute -inset-2 bg-gradient-to-r from-sky-500/30 via-blue-500/20 to-pink-500/30 rounded-3xl blur-2xl"></div>
+                            
+                            <div class="relative glass-strong rounded-3xl p-6 sm:p-7 border border-sky-400/30 shadow-2xl animate-glow">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400 to-pink-500 flex items-center justify-center text-white font-bold text-sm">N</div>
+                                        <div>
+                                            <div class="text-xs text-sky-300 font-semibold tracking-wider uppercase">NORA Smart Policy</div>
+                                            <div class="text-[11px] text-slate-400">E-Policy • Digital Signature</div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ACTIVE DEMO
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4 mb-6">
+                                    <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-sky-400/15">
+                                        <div class="text-[11px] text-slate-400 uppercase tracking-wider mb-1">Застрахованный объект</div>
+                                        <div class="text-sm font-semibold text-white flex items-center justify-between">
+                                            <span>Travel + Cyber + Health Shield</span>
+                                            <span class="text-sky-300 font-mono text-xs">#NR-2026-884</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div class="p-3 rounded-2xl bg-slate-950/50 border border-slate-800">
+                                            <div class="text-[11px] text-slate-400">Покрытие до</div>
+                                            <div class="font-display font-bold text-base text-sky-300">15 000 000 ₸</div>
+                                        </div>
+                                        <div class="p-3 rounded-2xl bg-slate-950/50 border border-slate-800">
+                                            <div class="text-[11px] text-slate-400">AI-скоринг риска</div>
+                                            <div class="font-display font-bold text-base text-pink-400">Оптимальный</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Мини-чат превью с NORI внутри карточки -->
+                                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/10 to-pink-500/10 border border-sky-400/20 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-pink-500 flex items-center justify-center shrink-0">
+                                            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <div class="text-xs text-slate-200">
+                                            <span class="font-semibold text-sky-300">NORI AI:</span> Подберу полис за 30 секунд.
+                                        </div>
+                                    </div>
+                                    <button onclick="openNoriChat()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-xs font-semibold border border-sky-400/30 shrink-0 transition">
+                                        Чат
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВИТРИНА 6 СТРАХОВЫХ ПРОДУКТОВ -->
+            <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-pink-400" data-i18n="products_kicker">Линейка защиты NORA</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1" data-i18n="products_title">Страховые продукты и тарифы</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-md" data-i18n="products_desc">
+                        Выберите подходящее направление, изучите условия и покрытия или перейдите сразу к онлайн-расчёту в тенге.
+                    </p>
+                </div>
+
+                <!-- Сетка 6 карточек продуктов (рендерится динамически) -->
+                <div id="home-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточки вставляются через JS -->
+                </div>
+            </section>
+
+            <!-- КАК РАБОТАЕТ ОНЛАЙН-ОФОРМЛЕНИЕ (КРАТКИЙ ПУТЬ) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="glass rounded-3xl p-8 sm:p-10 border border-sky-400/20 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Digital Onboarding</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="steps_title">Полностью онлайн: от расчёта до полиса</h2>
+                        <p class="text-slate-400 text-sm mt-2" data-i18n="steps_subtitle">Никаких бумажных анкет и поездок в офис. Весь процесс проходит в едином окне NORA.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-sky-400/15">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 font-display font-bold flex items-center justify-center mb-3">01</div>
+                            <h3 class="font-semibold text-white text-base mb-1" data-i18n="step_card_1_t">Параметры и расчёт</h3>
+                            <p class="text-xs text-slate-400" data-i18n="step_card_1_d">Укажите параметры объекта или поездки и получите мгновенный расчёт в ₸.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-sky-400/15">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 font-display font-bold flex items-center justify-center mb-3">02</div>
+                            <h3 class="font-semibold text-white text-base mb-1" data-i18n="step_card_2_t">Сравнение партнёров</h3>
+                            <p class="text-xs text-slate-400" data-i18n="step_card_2_d">Сравните условия, франшизу и рейтинг выплат от страховых компаний.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-pink-400/20">
+                            <div class="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-300 font-display font-bold flex items-center justify-center mb-3">03</div>
+                            <h3 class="font-semibold text-white text-base mb-1" data-i18n="step_card_3_t">Подписание ЭЦП / SMS</h3>
+                            <p class="text-xs text-slate-400" data-i18n="step_card_3_d">Ознакомьтесь с договором и подпишите его электронным способом.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-pink-400/20">
+                            <div class="w-9 h-9 rounded-xl bg-pink-500/20 text-pink-300 font-display font-bold flex items-center justify-center mb-3">04</div>
+                            <h3 class="font-semibold text-white text-base mb-1" data-i18n="step_card_4_t">Оплата и e-Полис</h3>
+                            <p class="text-xs text-slate-400" data-i18n="step_card_4_d">Оплатите онлайн и сразу получите электронный полис в личном кабинете.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button onclick="startWizard()" class="nora-btn-primary text-white font-semibold px-8 py-3.5 rounded-2xl inline-flex items-center gap-2 text-sm">
+                            <span data-i18n="steps_cta">Запустить демонстрационное оформление</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ТЕХНОЛОГИЧЕСКИЙ СТЕК NORA -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Core Architecture</span>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1" data-i18n="tech_title">Технологии нового поколения</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="glass p-6 rounded-2xl border border-sky-400/15">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-4">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">NORI AI Engine</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Интеллектуальный подбор покрытия, проверка исключений и круглосуточное сопровождение при страховом случае.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-sky-400/15">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-300 mb-4">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Smart Scoring & Big Data</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Персональная тарификация без скрытых комиссий: платите только за реальные риски.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-sky-400/15">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-4">
+                            <i data-lucide="file-signature" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">E-Sign & Open API</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Подписание договоров с помощью ЭЦП / OTP и мгновенная синхронизация с реестрами партнёров.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border border-sky-400/15">
+                        <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center text-pink-300 mb-4">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Bank-Grade Security</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Сквозное шифрование персональных данных и защита финансовых транзакций по стандартам финтеха.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROADMAP 2026-2029 (ОБНОВЛЁННАЯ ИЗ JANORA) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pink-400">Roadmap</span>
+                    <h2 class="font-display text-3xl font-bold text-white mt-1" data-i18n="roadmap_title">Стратегия развития NORA</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-sky-400">
+                        <div class="font-display text-xl font-extrabold text-sky-300 mb-1">2026</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Запуск веб-платформы и мобильного приложения NORA с 6 базовыми продуктами и AI-консультантом NORI.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-pink-400">
+                        <div class="font-display text-xl font-extrabold text-pink-300 mb-1">2027</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Автоматическое урегулирование убытков по фото/видео с помощью компьютерного зрения и мгновенные выплаты.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-sky-400">
+                        <div class="font-display text-xl font-extrabold text-sky-300 mb-1">2028</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Расширение партнёрской экосистемы, телематика IoT для авто и корпоративные программы защиты бизнеса.</p>
+                    </div>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-l-pink-400">
+                        <div class="font-display text-xl font-extrabold text-pink-300 mb-1">2029</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Масштабирование платформы цифрового страхования NORA на рынки стран Центральной Азии.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 2. ДЕТАЛЬНАЯ СТРАНИЦА ПРОДУКТА (PRODUCT DETAIL VIEW)      -->
+        <!-- ========================================================= -->
+        <div id="view-product" class="spa-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <button onclick="navigateTo('home', 'products-section')" class="inline-flex items-center gap-2 text-sm text-sky-300 hover:text-white mb-6 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span data-i18n="back_to_products">Назад ко всем видам страхования</span>
+            </button>
+
+            <div id="product-detail-container">
+                <!-- Контент выбранного продукта рендерится через JS -->
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 3. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР И СРАВНЕНИЕ (CALCULATOR)     -->
+        <!-- ========================================================= -->
+        <div id="view-calculator" class="spa-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs font-semibold mb-2">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> DEMO TARIFF ENGINE
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="calc_page_title">Интерактивный калькулятор страхования</h1>
+                    <p class="text-slate-400 text-sm mt-1" data-i18n="calc_page_sub">Настройте параметры полиса, сравните предложения партнёров и перейдите к онлайн-оформлению.</p>
+                </div>
+                <button onclick="askNoriAboutCalc()" class="px-4 py-2.5 rounded-xl glass border border-sky-400/30 hover:border-pink-400/50 text-xs sm:text-sm font-semibold text-sky-200 flex items-center gap-2 self-start">
+                    <i data-lucide="bot" class="w-4 h-4 text-pink-400"></i>
+                    <span>Помощь NORI с выбором</span>
+                </button>
+            </div>
+
+            <!-- Выбор вида страхования (табы) -->
+            <div id="calc-product-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
+                <!-- Рендерится через JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Левая панель: Динамические параметры -->
+                <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-7 border border-sky-400/20">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-sky-400"></i>
+                            <span data-i18n="calc_params_title">Параметры расчёта</span>
+                        </h2>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-medium">Валюта: ₸</span>
+                    </div>
+
+                    <div id="calc-dynamic-form" class="space-y-4">
+                        <!-- Поля под выбранный продукт рендерятся через JS -->
+                    </div>
+
+                    <div class="mt-6 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200/90 flex items-start gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+                        <span><strong>DEMO-расчёт:</strong> приведённые тарифы являются примерными демонстрационными расчётами партнёров NORA и не являются публичной офертой.</span>
+                    </div>
+                </div>
+
+                <!-- Правая панель: Предварительный расчёт и сравнение компаний -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Сводка расчёта -->
+                    <div class="glass-strong rounded-3xl p-6 border border-sky-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase tracking-wider">Предварительная стоимость полиса</div>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span class="text-sm text-slate-300">от</span>
+                                <span id="calc-best-price" class="font-display text-3xl sm:text-4xl font-extrabold nora-gradient-text">2 500 ₸</span>
+                                <span id="calc-price-period" class="text-xs text-slate-400">/ полис</span>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-xs text-sky-300 font-medium">Найдено 4 предложения</div>
+                            <div class="text-[11px] text-slate-400">Поддержка онлайн-выпуска и ЭЦП</div>
+                        </div>
+                    </div>
+
+                    <!-- Список предложений партнёров для сравнения -->
+                    <div id="calc-offers-list" class="space-y-4">
+                        <!-- Карточки предложений рендерятся через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 4. 10-ШАГОВЫЙ МАСТЕР ОНЛАЙН-ОФОРМЛЕНИЯ (WIZARD DEMO)      -->
+        <!-- ========================================================= -->
+        <div id="view-wizard" class="spa-view hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Верхняя плашка DEMO сценария -->
+            <div class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-pink-500/15 via-sky-500/15 to-indigo-500/15 border border-pink-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-pink-500 text-white font-bold text-xs tracking-wider">DEMO</span>
+                    <p class="text-xs sm:text-sm text-slate-200">
+                        Демонстрационный сценарий онлайн-оформления NORA. Реальное списание средств и регистрация в госреестрах не выполняются.
+                    </p>
+                </div>
+                <button onclick="openNoriChat()" class="text-xs font-semibold text-sky-300 hover:text-white underline shrink-0">
+                    Нужна подсказка NORI?
+                </button>
+            </div>
+
+            <!-- Прогресс-бар 10 этапов -->
+            <div class="glass rounded-3xl p-5 sm:p-6 border border-sky-400/20 mb-6">
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                    <span id="wizard-step-label" class="font-semibold text-sky-300">Шаг 1 из 10: Выбор вида страхования</span>
+                    <span id="wizard-percent" class="font-mono text-pink-300">10%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                    <div id="wizard-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-pink-500 transition-all duration-500" style="width: 10%"></div>
+                </div>
+                <!-- Мини-индикаторы 10 шагов -->
+                <div id="wizard-steps-dots" class="grid grid-cols-10 gap-1.5 mt-3">
+                    <!-- Рендерится через JS -->
+                </div>
+            </div>
+
+            <!-- Основное окно текущего шага -->
+            <div id="wizard-content-card" class="glass-strong rounded-3xl p-6 sm:p-9 border border-sky-400/25 shadow-2xl">
+                <!-- Содержимое шагов 1..10 рендерится через JS -->
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 5. ЛИЧНЫЙ КАБИНЕТ ПОЛЬЗОВАТЕЛЯ (CABINET VIEW)             -->
+        <!-- ========================================================= -->
+        <div id="view-cabinet" class="spa-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-2">
+                        NORA ID • DEMO ACCOUNT
+                    </div>
+                    <h1 class="font-display text-3xl font-bold text-white" data-i18n="cab_title">Личный кабинет страхователя</h1>
+                    <p class="text-slate-400 text-sm">Управляйте активными электронными полисами, отслеживайте сроки и заявляйте о страховых случаях онлайн.</p>
+                </div>
+                <button onclick="startWizard()" class="nora-btn-primary text-white font-semibold px-5 py-3 rounded-2xl text-sm inline-flex items-center gap-2 self-start">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Оформить новый полис</span>
+                </button>
+            </div>
+
+            <!-- Вкладки личного кабинета -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+                <button onclick="switchCabinetTab('policies')" id="cab-tab-policies" class="cab-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Мои полисы
+                </button>
+                <button onclick="switchCabinetTab('payments')" id="cab-tab-payments" class="cab-tab px-4 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="credit-card" class="w-4 h-4"></i> История платежей
+                </button>
+                <button onclick="switchCabinetTab('claims')" id="cab-tab-claims" class="cab-tab px-4 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-4 h-4"></i> Обращения и страховые случаи
+                </button>
+            </div>
+
+            <!-- Контент вкладок кабинета -->
+            <div id="cabinet-tab-content">
+                <!-- Рендерится через JS -->
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- 6. КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ (CONTACTS VIEW)              -->
+        <!-- ========================================================= -->
+        <div id="view-contacts" class="spa-view hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-400">Support & Connect</span>
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1" data-i18n="contacts_title">Контакты и поддержка NORA</h1>
+                <p class="text-slate-400 text-sm mt-2">Свяжитесь с нашей командой или задайте любой вопрос AI-консультанту NORI в режиме 24/7.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Контактная информация (с возможностью быстрого редактирования) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="glass rounded-3xl p-6 sm:p-7 border border-sky-400/20 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-display font-bold text-lg text-white">Реквизиты и связь</h2>
+                            <button onclick="toggleEditContacts()" id="edit-contacts-btn" class="text-xs px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 transition">
+                                Редактировать
+                            </button>
+                        </div>
+
+                        <div id="contacts-display" class="space-y-4 text-sm">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-300 shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Телефон горячей линии</div>
+                                    <a id="contact-phone-val" href="tel:+77787757564" class="font-semibold text-white hover:text-sky-300 text-base">+7 (778) 775-75-64</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-300 shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Электронная почта</div>
+                                    <a id="contact-email-val" href="mailto:support@nora-insure.kz" class="font-semibold text-white hover:text-pink-300">support@nora-insure.kz</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-300 shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Офис цифрового центра</div>
+                                    <div id="contact-address-val" class="font-medium text-slate-200">Республика Казахстан, г. Алматы, пр. Аль-Фараби, 77/7 (Esentai Tower)</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-800">
+                                <div class="text-xs text-slate-400 mb-2.5">Социальные сети и мессенджеры</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <a id="contact-ig-val" href="#contacts" onclick="showToast('Ссылка на Instagram (редактируется в настройках контактов)')" class="px-3.5 py-2 rounded-xl glass hover:border-pink-400/40 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                                        <i data-lucide="instagram" class="w-4 h-4 text-pink-400"></i> Instagram
+                                    </a>
+                                    <a id="contact-tg-val" href="#contacts" onclick="showToast('Ссылка на Telegram (редактируется в настройках контактов)')" class="px-3.5 py-2 rounded-xl glass hover:border-sky-400/40 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                                        <i data-lucide="send" class="w-4 h-4 text-sky-400"></i> Telegram
+                                    </a>
+                                    <a id="contact-wa-val" href="#contacts" onclick="showToast('Ссылка на WhatsApp (редактируется в настройках контактов)')" class="px-3.5 py-2 rounded-xl glass hover:border-emerald-400/40 text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Скрытая форма редактирования контактов владельцем -->
+                        <div id="contacts-edit-form" class="hidden space-y-3 pt-2">
+                            <div>
+                                <label class="text-xs text-slate-400">Телефон</label>
+                                <input id="edit-phone-input" type="text" value="+7 (778) 775-75-64" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-sky-400/30 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400">Email</label>
+                                <input id="edit-email-input" type="email" value="support@nora-insure.kz" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-sky-400/30 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400">Адрес</label>
+                                <input id="edit-address-input" type="text" value="Республика Казахстан, г. Алматы, пр. Аль-Фараби, 77/7" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-sky-400/30 text-sm text-white">
+                            </div>
+                            <button onclick="saveContactsData()" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">Сохранить контакты</button>
+                        </div>
+
+                        <!-- Кнопка вызова AI-консультанта NORI -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-500/15 to-pink-500/15 border border-sky-400/25">
+                            <div class="text-xs font-semibold text-white mb-1">Мгновенный ответ от AI-помощника</div>
+                            <p class="text-[11px] text-slate-300 mb-3">NORI ответит на вопросы по тарифам, документам и оформлению без ожидания оператора.</p>
+                            <button onclick="openNoriChat()" class="w-full py-2.5 rounded-xl nora-btn-primary text-white text-xs font-semibold flex items-center justify-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>Открыть чат с NORI</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Форма обратной связи -->
+                <div class="lg:col-span-7 glass-strong rounded-3xl p-6 sm:p-8 border border-sky-400/20">
+                    <h2 class="font-display font-bold text-xl text-white mb-2">Форма обратной связи</h2>
+                    <p class="text-xs text-slate-400 mb-6">Оставьте заявку на консультацию или партнёрство — мы свяжемся с вами в ближайшее время.</p>
+
+                    <form onsubmit="submitFeedbackForm(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Ваше имя *</label>
+                                <input type="text" id="fb-name" required placeholder="Айгерим Сатпаева" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Телефон или WhatsApp *</label>
+                                <input type="tel" id="fb-phone" required placeholder="+7 (777) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Тема обращения</label>
+                            <select id="fb-topic" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white">
+                                <option value="Подбор страхового полиса">Подбор страхового полиса</option>
+                                <option value="Вопрос по выплате / страховому случаю">Вопрос по выплате / страховому случаю</option>
+                                <option value="Корпоративное страхование">Корпоративное страхование</option>
+                                <option value="Партнёрство с платформой NORA">Партнёрство с платформой NORA</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Сообщение *</label>
+                            <textarea id="fb-message" rows="4" required placeholder="Опишите ваш вопрос или пожелание..." class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none text-sm text-white"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl nora-btn-primary text-white font-semibold text-sm flex items-center justify-center gap-2">
+                            <span>Отправить обращение</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- ПОДВАЛ САЙТА (FOOTER)                                     -->
+    <!-- ========================================================= -->
+    <footer class="relative z-10 border-t border-sky-400/15 bg-[#030811] mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="font-display font-extrabold text-xl tracking-[0.18em] text-white flex items-center gap-1.5 mb-3">
+                        NORA <span class="text-pink-400 text-xs">✦</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Интеллектуальная платформа цифрового страхования нового поколения. Прозрачные условия, мгновенный расчёт в тенге (₸) и онлайн-выпуск полисов.
+                    </p>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-pink-500/10 border border-pink-400/30 text-[11px] text-pink-300 font-medium">
+                        DEMO FINTECH PROTOTYPE
+                    </span>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white mb-3">Страховые продукты</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="openProductDetail('travel')" class="hover:text-sky-300 transition">Travel Protect (от 2 500 ₸)</button></li>
+                        <li><button onclick="openProductDetail('health')" class="hover:text-sky-300 transition">Health Basic (от 5 000 ₸/мес)</button></li>
+                        <li><button onclick="openProductDetail('home')" class="hover:text-sky-300 transition">Home Protect (от 3 500 ₸/мес)</button></li>
+                        <li><button onclick="openProductDetail('auto')" class="hover:text-sky-300 transition">Auto Protect (от 12 000 ₸/мес)</button></li>
+                        <li><button onclick="openProductDetail('accident')" class="hover:text-sky-300 transition">Accident Safe (от 2 000 ₸/мес)</button></li>
+                        <li><button onclick="openProductDetail('cyber')" class="hover:text-sky-300 transition">Cyber Safe (от 3 000 ₸/мес)</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white mb-3">Сервисы платформы</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="navigateTo('calculator')" class="hover:text-sky-300 transition">Калькулятор и сравнение тарифов</button></li>
+                        <li><button onclick="startWizard()" class="hover:text-sky-300 transition">Онлайн-оформление (10 шагов)</button></li>
+                        <li><button onclick="navigateTo('cabinet')" class="hover:text-sky-300 transition">Личный кабинет и e-Полисы</button></li>
+                        <li><button onclick="openNoriChat()" class="hover:text-pink-300 transition">AI-консультант NORI 24/7</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm text-white mb-3">Контакты</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li>Телефон: <span class="text-slate-200">+7 (778) 775-75-64</span></li>
+                        <li>Email: <span class="text-slate-200">support@nora-insure.kz</span></li>
+                        <li>Локация: <span class="text-slate-200">Казахстан, г. Алматы</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>&copy; 2026 <span class="text-sky-300 font-semibold">NORA</span> Digital Insurance Platform. Все права защищены.</div>
+                <div>Расчёты и оформление работают в демонстрационном режиме (DEMO).</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- ПЛАВАЮЩИЙ AI-КОНСУЛЬТАНТ NORI (ПРАВЫЙ НИЖНИЙ УГОЛ)        -->
+    <!-- ========================================================= -->
+    <div id="nori-widget-wrapper" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Окно чата NORI -->
+        <div id="nori-chat-window" class="hidden mb-3 w-[92vw] sm:w-[390px] max-h-[78vh] rounded-3xl glass-strong border border-sky-400/35 shadow-2xl flex flex-col overflow-hidden transition-all">
+            <!-- Шапка чата -->
+            <div class="p-4 bg-gradient-to-r from-[#0B1E3B] via-[#10264A] to-[#271538] border-b border-sky-400/20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-pink-500 p-[1.5px]">
+                            <div class="w-full h-full bg-[#061224] rounded-[14px] flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-sky-300"></i>
+                            </div>
+                        </div>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0B1E3B]"></span>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-sm text-white flex items-center gap-1.5">
+                            NORI <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-300 font-semibold">AI Assistant</span>
+                        </div>
+                        <div class="text-[11px] text-emerald-300">Онлайн • RU / KZ / EN</div>
+                    </div>
+                </div>
+                <button onclick="toggleNoriChat()" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition" aria-label="Закрыть чат">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Сообщения чата -->
+            <div id="nori-messages" class="p-4 space-y-3 overflow-y-auto flex-1 max-h-[44vh] text-xs sm:text-sm">
+                <!-- Сообщения добавляются динамически -->
+            </div>
+
+            <!-- Быстрые чипсы-подсказки -->
+            <div id="nori-quick-chips" class="px-3 py-2 border-t border-slate-800/80 flex gap-1.5 overflow-x-auto bg-slate-950/40">
+                <button onclick="sendNoriChip('Подобрать страховку')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-[11px] text-sky-200 transition">Подобрать страховку</button>
+                <button onclick="sendNoriChip('Қандай құжаттар керек?')" class="shrink-0 px-2.5 py-1 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/30 text-[11px] text-pink-200 transition">Қандай құжаттар керек?</button>
+                <button onclick="sendNoriChip('Условия и исключения')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-[11px] text-sky-200 transition">Условия и исключения</button>
+                <button onclick="sendNoriChip('Как оформить онлайн?')" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-[11px] text-sky-200 transition">Как оформить?</button>
+            </div>
+
+            <!-- Поле ввода -->
+            <form onsubmit="handleNoriSubmit(event)" class="p-3 bg-slate-950/80 border-t border-sky-400/15 flex items-center gap-2">
+                <input id="nori-input" type="text" placeholder="Спросите NORI на русском или қазақша..." class="flex-1 bg-slate-900/90 border border-slate-700 focus:border-sky-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none">
+                <button type="submit" class="p-2.5 rounded-xl nora-btn-primary text-white shrink-0" aria-label="Отправить">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Плавающая кнопка вызова NORI -->
+        <button onclick="toggleNoriChat()" class="group relative flex items-center gap-2.5 px-4 py-3.5 rounded-full nora-btn-primary text-white shadow-2xl shadow-sky-500/30 hover:scale-105 transition-all">
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-pink-400 border-2 border-[#040B16] animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-pink-400 border-2 border-[#040B16]"></span>
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span class="font-display font-bold text-sm tracking-wide">NORI AI</span>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ЭЛЕКТРОННОГО ПОЛИСА (E-POLICY)     -->
+    <!-- ========================================================= -->
+    <div id="policy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="policy-print-area" class="w-full max-w-2xl glass-strong rounded-3xl border border-sky-400/35 p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closePolicyModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="policy-modal-content">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО ЗАЯВЛЕНИЯ О СТРАХОВОМ СЛУЧАЕ (DEMO CLAIM)   -->
+    <!-- ========================================================= -->
+    <div id="claim-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-lg glass-strong rounded-3xl border border-pink-400/30 p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closeClaimModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[11px] font-bold mb-2">DEMO CLAIM</div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">Заявить о страховом случае</h3>
+            <p class="text-xs text-slate-400 mb-4">AI-система NORA зарегистрирует обращение и передаст его на скоринг.</p>
+            <form onsubmit="submitDemoClaim(event)" class="space-y-3.5">
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">Выберите полис</label>
+                    <select id="claim-policy-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></select>
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">Дата события</label>
+                    <input type="date" id="claim-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                </div>
+                <div>
+                    <label class="text-xs text-slate-300 block mb-1">Описание ситуации</label>
+                    <textarea id="claim-desc" rows="3" required placeholder="Опишите, что произошло..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl nora-btn-primary text-white font-semibold text-sm">Отправить обращение (DEMO)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) -->
+    <div id="toast-notification" class="fixed top-20 right-5 z-50 hidden max-w-sm glass-strong border border-sky-400/40 rounded-2xl p-4 shadow-2xl flex items-center gap-3 text-xs sm:text-sm text-white">
+        <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </div>
+        <div id="toast-text">Уведомление</div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ЛОГИКА ПРИЛОЖЕНИЯ NORA (JAVASCRIPT)                       -->
+    <!-- ========================================================= -->
+    <script>
+        // -----------------------------------------------------------
+        // 1. БАЗА ДАННЫХ ПРОДУКТОВ NORA (6 НАПРАВЛЕНИЙ)
+        // -----------------------------------------------------------
+        const PRODUCTS = {
+            travel: {
+                id: 'travel',
+                code: 'TRAVEL',
+                name: 'Travel Protect',
+                basePrice: 2500,
+                priceLabel: { ru: 'от 2 500 ₸', kz: '2 500 ₸ бастап', en: 'from 2 500 ₸' },
+                period: { ru: 'за поездку', kz: 'сапарға', en: 'per trip' },
+                icon: 'plane',
+                accent: 'sky',
+                tagline: {
+                    ru: 'Международная медицинская и сервисная защита в любой точке мира',
+                    kz: 'Әлемнің кез келген нүктесіндегі халықаралық медициналық және сервистік қорғаныс',
+                    en: 'International medical and travel assistance anywhere in the world'
+                },
+                description: {
+                    ru: 'Полис Travel Protect покрывает экстренную медицинскую помощь, госпитализацию, стоматологию, задержку рейса и утерю багажа. Подходит для оформления шенгенской и других виз.',
+                    kz: 'Travel Protect полисі шұғыл медициналық көмекті, ауруханаға жатқызуды, рейстің кешігуін және багаждың жоғалуын өтейді. Шенген және басқа визаларға жарамды.',
+                    en: 'Travel Protect covers emergency medical care, hospitalization, flight delays, and lost luggage. Valid for Schengen and global visa applications.'
+                },
+                coverage: [
+                    'Экстренная амбулаторная и стационарная помощь до 50 000 € (в эквиваленте ₸)',
+                    'Медицинская транспортировка и репатриация',
+                    'Экстренная стоматологическая помощь при острой боли',
+                    'Компенсация при задержке авиарейса более чем на 4 часа',
+                    'Страхование багажа от утери или повреждения'
+                ],
+                exclusions: [
+                    'Плановое лечение хронических заболеваний, известных до начала поездки',
+                    'Травмы, полученные в состоянии алкогольного или наркотического опьянения',
+                    'Экстремальный спорт, если не выбрана соответствующая опция в калькуляторе'
+                ],
+                conditions: 'Действует 24/7 по всему миру (кроме страны постоянного проживания). Ассистанс-поддержка на русском, казахском и английском языках в Telegram/WhatsApp.',
+                documents: ['Удостоверение личности или загранпаспорт РК', 'ИИН страхователя и застрахованного', 'Даты поездки и страна назначения']
+            },
+            health: {
+                id: 'health',
+                code: 'HEALTH',
+                name: 'Health Basic',
+                basePrice: 5000,
+                priceLabel: { ru: 'от 5 000 ₸/мес', kz: '5 000 ₸/ай бастап', en: 'from 5 000 ₸/mo' },
+                period: { ru: 'в месяц', kz: 'айына', en: 'per month' },
+                icon: 'heart-pulse',
+                accent: 'pink',
+                tagline: {
+                    ru: 'Цифровая медицина, телемедицина 24/7 и приём в топовых клиниках',
+                    kz: 'Цифрлық медицина, 24/7 телемедицина және үздік клиникаларда қабылдау',
+                    en: 'Digital healthcare, 24/7 telemedicine and access to partner clinics'
+                },
+                description: {
+                    ru: 'Health Basic обеспечивает быстрый доступ к врачам без очередей, онлайн-консультации терапевта и узких специалистов, лабораторную диагностику и возмещение затрат на медикаменты.',
+                    kz: 'Health Basic кезексіз дәрігерлерге қол жеткізуді, онлайн-кеңестерді, зертханалық диагностиканы және дәрі-дәрмек шығындарын өтеуді қамтамасыз етеді.',
+                    en: 'Health Basic provides fast queue-free doctor visits, 24/7 online consultations, lab diagnostics, and medication reimbursement.'
+                },
+                coverage: [
+                    'Безлимитные онлайн-консультации дежурного врача 24/7 в приложении',
+                    'Очные приёмы терапевта, кардиолога, невропатолога и ЛОРа',
+                    'Лабораторные анализы и УЗИ-диагностика по назначению врача',
+                    'Вызов врача на дом в пределах города',
+                    'Опционально: стоматология и чекап организма'
+                ],
+                exclusions: [
+                    'Косметологические и пластические процедуры',
+                    'Лечение в клиниках, не входящих в программу без согласования с ассистансом',
+                    'Период ожидания (франшиза по времени) 14 дней для плановых обследований'
+                ],
+                conditions: 'Подписочная модель с ежемесячной или годовой оплатой в тенге. Запись к врачу через AI-помощника NORI за 2 минуты.',
+                documents: ['Удостоверение личности РК', 'ИИН застрахованного лица', 'Заполненная онлайн-декларация о состоянии здоровья']
+            },
+            home: {
+                id: 'home',
+                code: 'HOME',
+                name: 'Home Protect',
+                basePrice: 3500,
+                priceLabel: { ru: 'от 3 500 ₸/мес', kz: '3 500 ₸/ай бастап', en: 'from 3 500 ₸/mo' },
+                period: { ru: 'в месяц', kz: 'айына', en: 'per month' },
+                icon: 'home',
+                accent: 'sky',
+                tagline: {
+                    ru: 'Комплексная защита квартиры, дома, отделки и ответственности перед соседями',
+                    kz: 'Пәтерді, үйді, жөндеуді және көршілер алдындағы жауапкершілікті кешенді қорғау',
+                    en: 'Complete protection for your apartment, interior, and neighbor liability'
+                },
+                description: {
+                    ru: 'Home Protect защищает конструктив, внутреннюю отделку, мебель и бытовую технику от затопления, пожара, взрыва газа, стихийных бедствий и кражи, а также покрывает ущерб соседям.',
+                    kz: 'Home Protect пәтердің әрлеуін, жиһазы мен техникасын су басудан, өрттен, табиғи апаттардан және ұрлықтан қорғайды, сондай-ақ көршілерге келген зиянды өтейді.',
+                    en: 'Home Protect covers interior finishes, furniture, and appliances against flooding, fire, natural disasters, burglary, and third-party neighbor liability.'
+                },
+                coverage: [
+                    'Залив водой из систем водоснабжения, отопления или от соседей сверху',
+                    'Пожар, удар молнии, взрыв бытового газа',
+                    'Противоправные действия третьих лиц (кража со взломом, вандализм)',
+                    'Гражданская ответственность перед соседями до 3 000 000 ₸',
+                    'Стихийные бедствия и землетрясения (актуально для Алматы)'
+                ],
+                exclusions: [
+                    'Аварийное или ветхое состояние объекта на момент заключения договора',
+                    'Умышленные действия самого страхователя',
+                    'Наличные деньги, ценные бумаги и ювелирные изделия без сейфа'
+                ],
+                conditions: 'Оформление без выезда оценщика при страховой сумме до 25 000 000 ₸. Выплата по мелким убыткам (до 300 000 ₸) по фотофиксации.',
+                documents: ['Удостоверение личности и ИИН', 'Точный адрес объекта недвижимости', 'Кадастровый номер (по желанию для ускорения)']
+            },
+            auto: {
+                id: 'auto',
+                code: 'AUTO',
+                name: 'Auto Protect',
+                basePrice: 12000,
+                priceLabel: { ru: 'от 12 000 ₸/мес', kz: '12 000 ₸/ай бастап', en: 'from 12 000 ₸/mo' },
+                period: { ru: 'в месяц', kz: 'айына', en: 'per month' },
+                icon: 'car',
+                accent: 'pink',
+                tagline: {
+                    ru: 'Цифровое КАСКО и расширенная автозащита с быстрым урегулированием',
+                    kz: 'Жылдам реттеуі бар цифрлық КАСКО және кеңейтілген автоқорғаныс',
+                    en: 'Digital CASCO and smart motor protection with fast claims'
+                },
+                description: {
+                    ru: 'Auto Protect сочетает гибкое цифровое КАСКО и защиту от любых дорожных рисков: ДТП по любой вине, град, падение предметов, угон и эвакуация 24/7.',
+                    kz: 'Auto Protect икемді цифрлық КАСКО мен жол тәуекелдерінен қорғауды біріктіреді: кез келген кінә бойынша ЖКО, бұршақ, ұрлық және 24/7 эвакуатор.',
+                    en: 'Auto Protect combines flexible digital CASCO against collisions, hail, falling objects, theft, and 24/7 roadside evacuation.'
+                },
+                coverage: [
+                    'Ущерб в результате ДТП независимо от виновника аварии',
+                    'Повреждения от града, падения деревьев, льда и камней',
+                    'Хищение (угон) транспортного средства и полная гибель',
+                    'Бесплатный эвакуатор и аварийный комиссар 24/7',
+                    'Замена одного стеклянного элемента (лобовое стекло/фары) без справок'
+                ],
+                exclusions: [
+                    'Управление автомобилем лицом, не вписанным в полис или без прав',
+                    'Управление в состоянии опьянения или отказ от медосвидетельствования',
+                    'Естественный износ шин, дисков и деталей подвески'
+                ],
+                conditions: 'Видеоосмотр автомобиля через камеру смартфона за 5 минут. Выбор безусловной франшизы (0%, 1%, 2%) для снижения цены.',
+                documents: ['Удостоверение личности и ИИН', 'Водительское удостоверение', 'Техпаспорт автомобиля (СРТС)']
+            },
+            accident: {
+                id: 'accident',
+                code: 'ACCIDENT',
+                name: 'Accident Safe',
+                basePrice: 2000,
+                priceLabel: { ru: 'от 2 000 ₸/мес', kz: '2 000 ₸/ай бастап', en: 'from 2 000 ₸/mo' },
+                period: { ru: 'в месяц', kz: 'айына', en: 'per month' },
+                icon: 'shield-alert',
+                accent: 'sky',
+                tagline: {
+                    ru: 'Финансовая подушка безопасности 24/7 при травмах и непредвиденных ситуациях',
+                    kz: 'Жарақаттар мен күтпеген жағдайларда 24/7 қаржылық қауіпсіздік жастығы',
+                    en: '24/7 financial safety net for injuries and unexpected accidents'
+                },
+                description: {
+                    ru: 'Accident Safe обеспечивает прямую денежную выплату в тенге на карту клиента при получении бытовой, дорожной или спортивной травмы, переломах, ожогах и госпитализации.',
+                    kz: 'Accident Safe тұрмыстық, жол немесе спорттық жарақат алғанда, сынықтар мен ауруханаға жатқызу кезінде клиенттің картасына тікелей ақшалай төлем жасайды.',
+                    en: 'Accident Safe provides direct cash payouts in KZT to your card in case of accidental injuries, fractures, burns, or hospitalization.'
+                },
+                coverage: [
+                    'Телесные повреждения и травмы (переломы, вывихи, ожоги, сотрясения)',
+                    'Временная утрата трудоспособности и госпитализация',
+                    'Установление инвалидности в результате несчастного случая',
+                    'Защита при занятиях любительским спортом и фитнесом',
+                    'Действие 24 часа в сутки дома, на работе и в дороге'
+                ],
+                exclusions: [
+                    'Заболевания, не связанные с внешним травматическим воздействием',
+                    'Членовредительство или умышленное причинение вреда здоровью',
+                    'Профессиональный спорт (если не активирован специальный коэффициент)'
+                ],
+                conditions: 'Выплата рассчитывается по таблице процентов от страховой суммы в течение 3 рабочих дней после загрузки медицинской справки.',
+                documents: ['Удостоверение личности РК', 'ИИН застрахованного', 'Выписка из травмпункта или стационара при наступлении случая']
+            },
+            cyber: {
+                id: 'cyber',
+                code: 'CYBER',
+                name: 'Cyber Safe',
+                basePrice: 3000,
+                priceLabel: { ru: 'от 3 000 ₸/мес', kz: '3 000 ₸/ай бастап', en: 'from 3 000 ₸/mo' },
+                period: { ru: 'в месяц', kz: 'айына', en: 'per month' },
+                icon: 'fingerprint',
+                accent: 'pink',
+                tagline: {
+                    ru: 'Защита банковских карт, счетов и цифровых аккаунтов от кибермошенников',
+                    kz: 'Банк карталарын, шоттарды және цифрлық аккаунттарды кибералаяқтардан қорғау',
+                    en: 'Protection for bank cards, accounts, and digital identities against cyber fraud'
+                },
+                description: {
+                    ru: 'Cyber Safe возмещает финансовые потери при несанкционированном списании средств с банковских карт, фишинговых атаках, взломе аккаунтов и краже цифровой личности.',
+                    kz: 'Cyber Safe банк карталарынан рұқсатсыз ақша шешіп алу, фишингтік шабуылдар және аккаунттарды бұзу кезіндегі қаржылық шығындарды өтейді.',
+                    en: 'Cyber Safe reimburses financial losses from unauthorized card withdrawals, phishing attacks, account takeovers, and digital identity theft.'
+                },
+                coverage: [
+                    'Несанкционированное списание средств с карт банков РК (фишинг, скимминг)',
+                    'Убытки от вредоносного ПО и взлома мобильного банкинга',
+                    'Юридическая и IT-помощь по восстановлению взломанных аккаунтов и соцсетей',
+                    'Мониторинг утечек персональных данных и ИИН в даркнете',
+                    'Защита онлайн-покупок при непоставке оплаченного товара'
+                ],
+                exclusions: [
+                    'Добровольный перевод средств мошенникам при передаче SMS-кодов 3D-Secure третьим лицам',
+                    'Операции с криптовалютными кошельками и анонимными биржами',
+                    'Убытки, возникшие до даты активации полиса Cyber Safe'
+                ],
+                conditions: 'Покрывает до 5 банковских карт одного владельца. Круглосуточная горячая линия кибербезопасности NORA.',
+                documents: ['Удостоверение личности РК и ИИН', 'Выписка из банка о спорной транзакции', 'Талон-уведомление о регистрации заявления в правоохранительных органах']
+            }
+        };
+
+        // -----------------------------------------------------------
+        // 2. ПЕРЕВОДЫ ИНТЕРФЕЙСА (RU / KZ / EN)
+        // -----------------------------------------------------------
+        const TRANSLATIONS = {
+            ru: {
+                nav_home: 'Главная',
+                nav_products: 'Продукты',
+                nav_calc: 'Калькулятор',
+                nav_apply: 'Оформить онлайн',
+                nav_contacts: 'Контакты',
+                nav_cabinet: 'Кабинет',
+                hero_badge: 'AI-платформа цифрового страхования №1',
+                hero_title: 'Твоя защита. Твоя свобода.',
+                hero_subtitle: 'Интеллектуальная экосистема страхования NORA. Сравнивайте тарифы ведущих страховых партнёров, рассчитывайте стоимость за 15 секунд и оформляйте электронный полис с ЭЦП полностью онлайн.',
+                hero_cta_apply: 'Оформить полис онлайн',
+                hero_cta_calc: 'Рассчитать стоимость',
+                stat_online: 'Онлайн без визита в офис',
+                stat_ai: 'AI-помощник NORI',
+                stat_lines: 'программ',
+                stat_currency: 'Расчёт в тенге (₸)',
+                products_kicker: 'Линейка защиты NORA',
+                products_title: 'Страховые продукты и тарифы',
+                products_desc: 'Выберите подходящее направление, изучите условия и покрытия или перейдите сразу к онлайн-расчёту в тенге.',
+                steps_title: 'Полностью онлайн: от расчёта до полиса',
+                steps_subtitle: 'Никаких бумажных анкет и поездок в офис. Весь процесс проходит в едином окне NORA.',
+                step_card_1_t: 'Параметры и расчёт',
+                step_card_1_d: 'Укажите параметры объекта или поездки и получите мгновенный расчёт в ₸.',
+                step_card_2_t: 'Сравнение партнёров',
+                step_card_2_d: 'Сравните условия, франшизу и рейтинг выплат от страховых компаний.',
+                step_card_3_t: 'Подписание ЭЦП / SMS',
+                step_card_3_d: 'Ознакомьтесь с договором и подпишите его электронным способом.',
+                step_card_4_t: 'Оплата и e-Полис',
+                step_card_4_d: 'Оплатите онлайн и сразу получите электронный полис в личном кабинете.',
+                steps_cta: 'Запустить демонстрационное оформление',
+                tech_title: 'Технологии нового поколения',
+                roadmap_title: 'Стратегия развития NORA',
+                back_to_products: 'Назад ко всем видам страхования',
+                calc_page_title: 'Интерактивный калькулятор страхования',
+                calc_page_sub: 'Настройте параметры полиса, сравните предложения партнёров и перейдите к онлайн-оформлению.',
+                calc_params_title: 'Параметры расчёта',
+                cab_title: 'Личный кабинет страхователя',
+                contacts_title: 'Контакты и поддержка NORA',
+                btn_details: 'Подробнее',
+                btn_apply_now: 'Оформить'
+            },
+            kz: {
+                nav_home: 'Басты бет',
+                nav_products: 'Өнімдер',
+                nav_calc: 'Калькулятор',
+                nav_apply: 'Онлайн рәсімдеу',
+                nav_contacts: 'Байланыс',
+                nav_cabinet: 'Кабинет',
+                hero_badge: '№1 AI цифрлық сақтандыру платформасы',
+                hero_title: 'Сенің қорғаның. Сенің еркіндігің.',
+                hero_subtitle: 'NORA зияткерлік сақтандыру экожүйесі. Жетекші серіктестердің тарифтерін салыстырыңыз, құнын 15 секундта есептеңіз және ЭЦҚ арқылы электрондық полисті толық онлайн рәсімдеңіз.',
+                hero_cta_apply: 'Полисті онлайн рәсімдеу',
+                hero_cta_calc: 'Құнын есептеу',
+                stat_online: 'Кеңсеге бармай онлайн',
+                stat_ai: 'AI-көмекші NORI',
+                stat_lines: 'бағдарлама',
+                stat_currency: 'Есептеу теңгемен (₸)',
+                products_kicker: 'NORA қорғау желісі',
+                products_title: 'Сақтандыру өнімдері мен тарифтер',
+                products_desc: 'Қажетті бағытты таңдаңыз, шарттар мен өтемақыларды зерттеңіз немесе теңгемен онлайн-есептеуге өтіңіз.',
+                steps_title: 'Толығымен онлайн: есептеуден полиске дейін',
+                steps_subtitle: 'Қағаз сауалнамалар мен кеңсеге барудың қажеті жоқ. Барлық процесс NORA терезесінде өтеді.',
+                step_card_1_t: 'Параметрлер және есептеу',
+                step_card_1_d: 'Нысан немесе сапар параметрлерін көрсетіп, ₸-мен лезде есеп алыңыз.',
+                step_card_2_t: 'Серіктестерді салыстыру',
+                step_card_2_d: 'Сақтандыру компанияларының шарттарын, франшизасын және рейтингін салыстырыңыз.',
+                step_card_3_t: 'ЭЦҚ / SMS қол қою',
+                step_card_3_d: 'Шартпен танысып, оған электрондық тәсілмен қол қойыңыз.',
+                step_card_4_t: 'Төлем және e-Полис',
+                step_card_4_d: 'Онлайн төлеңіз және жеке кабинетте электрондық полисті бірден алыңыз.',
+                steps_cta: 'Демонстрациялық рәсімдеуді бастау',
+                tech_title: 'Жаңа буын технологиялары',
+                roadmap_title: 'NORA даму стратегиясы',
+                back_to_products: 'Барлық сақтандыру түрлеріне оралу',
+                calc_page_title: 'Интерактивті сақтандыру калькуляторы',
+                calc_page_sub: 'Полис параметрлерін баптаңыз, серіктестер ұсыныстарын салыстырыңыз және онлайн рәсімдеуге өтіңіз.',
+                calc_params_title: 'Есептеу параметрлері',
+                cab_title: 'Сақтанушының жеке кабинеті',
+                contacts_title: 'NORA байланыс және қолдау орталығы',
+                btn_details: 'Толығырақ',
+                btn_apply_now: 'Рәсімдеу'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_products: 'Products',
+                nav_calc: 'Calculator',
+                nav_apply: 'Apply Online',
+                nav_contacts: 'Contacts',
+                nav_cabinet: 'Cabinet',
+                hero_badge: '#1 AI Digital Insurance Platform',
+                hero_title: 'Your Protection. Your Freedom.',
+                hero_subtitle: 'Intelligent insurance ecosystem NORA. Compare rates from leading partners, calculate your premium in 15 seconds, and issue an e-Policy with digital signature 100% online.',
+                hero_cta_apply: 'Apply Online Now',
+                hero_cta_calc: 'Calculate Premium',
+                stat_online: '100% Online, Zero Office Visits',
+                stat_ai: 'NORI AI Assistant',
+                stat_lines: 'programs',
+                stat_currency: 'Priced in KZT (₸)',
+                products_kicker: 'NORA Protection Suite',
+                products_title: 'Insurance Products & Rates',
+                products_desc: 'Choose a coverage line, review terms and exclusions, or jump straight to an instant calculation in KZT.',
+                steps_title: 'End-to-End Online: From Quote to e-Policy',
+                steps_subtitle: 'No paperwork or branch queues. Complete every step inside the NORA platform.',
+                step_card_1_t: 'Parameters & Quote',
+                step_card_1_d: 'Enter your trip or asset details and get an instant estimate in ₸.',
+                step_card_2_t: 'Compare Partners',
+                step_card_2_d: 'Compare terms, deductibles, and payout ratings across insurers.',
+                step_card_3_t: 'E-Sign / SMS Verify',
+                step_card_3_d: 'Review your policy contract and sign electronically.',
+                step_card_4_t: 'Payment & e-Policy',
+                step_card_4_d: 'Pay online and receive your digital policy immediately in your account.',
+                steps_cta: 'Launch Demo Application',
+                tech_title: 'Next-Gen InsurTech Stack',
+                roadmap_title: 'NORA Strategic Roadmap',
+                back_to_products: 'Back to all insurance products',
+                calc_page_title: 'Interactive Insurance Calculator',
+                calc_page_sub: 'Customize coverage parameters, compare partner offers, and proceed to online issuance.',
+                calc_params_title: 'Calculation Parameters',
+                cab_title: 'Policyholder Personal Cabinet',
+                contacts_title: 'NORA Contacts & Support',
+                btn_details: 'Details',
+                btn_apply_now: 'Apply'
+            }
+        };
+
+        // -----------------------------------------------------------
+        // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (STATE & STORAGE)
+        // -----------------------------------------------------------
+        let state = {
+            lang: 'ru',
+            currentView: 'home',
+            selectedProduct: 'travel',
+            calcParams: {
+                travel: { region: 'schengen', days: 10, travelers: 1, sport: false },
+                health: { tier: 'basic', age: 29, dental: false },
+                home: { area: 65, city: 'almaty', sum: 15000000 },
+                auto: { carType: 'sedan', carValue: 9000000, experience: '3plus', franchise: 1 },
+                accident: { sum: 2000000, sport: false },
+                cyber: { cards: 2, sum: 1000000 }
+            },
+            selectedOffer: null,
+            wizardStep: 1,
+            wizardData: {
+                fullName: '',
+                iin: '',
+                phone: '',
+                email: '',
+                address: '',
+                agreedTerms: false,
+                signMethod: 'ecp',
+                signed: false,
+                signHash: '',
+                payMethod: 'kaspi',
+                issuedPolicy: null
+            },
+            cabinetTab: 'policies',
+            policies: [],
+            payments: [],
+            claims: []
+        };
+
+        // Инициализация демонстрационных данных в кабинете (с сохранением в localStorage)
+        function initStorageData() {
+            const savedPolicies = localStorage.getItem('nora_demo_policies');
+            const savedPayments = localStorage.getItem('nora_demo_payments');
+            const savedClaims = localStorage.getItem('nora_demo_claims');
+
+            if (savedPolicies) {
+                state.policies = JSON.parse(savedPolicies);
+                state.payments = JSON.parse(savedPayments || '[]');
+                state.claims = JSON.parse(savedClaims || '[]');
+            } else {
+                // Предзаполненные демо-полисы для наглядности личного кабинета
+                state.policies = [
+                    {
+                        number: 'NORA-TRV-2026-4910',
+                        productId: 'travel',
+                        productName: 'Travel Protect',
+                        partner: 'NORA Direct [DEMO]',
+                        holder: 'Айгерим Сатпаева',
+                        iin: '940512450182',
+                        price: 4200,
+                        coverage: '25 000 000 ₸ (50 000 €)',
+                        startDate: '2026-12-01',
+                        endDate: '2026-12-28',
+                        status: 'active',
+                        signHash: 'ECP-KZ-8F92A4C109D'
+                    },
+                    {
+                        number: 'NORA-CYB-2026-1108',
+                        productId: 'cyber',
+                        productName: 'Cyber Safe',
+                        partner: 'Freedom Partner [DEMO]',
+                        holder: 'Айгерим Сатпаева',
+                        iin: '940512450182',
+                        price: 3000,
+                        coverage: '1 500 000 ₸',
+                        startDate: '2026-11-15',
+                        endDate: '2027-05-15',
+                        status: 'active',
+                        signHash: 'SMS-OTP-394810-KZ'
+                    }
+                ];
+                state.payments = [
+                    { id: 'PAY-99401', date: '2026-12-01', policy: 'NORA-TRV-2026-4910', product: 'Travel Protect', method: 'Kaspi QR [DEMO]', amount: 4200, status: 'Оплачено (DEMO)' },
+                    { id: 'PAY-98112', date: '2026-11-15', policy: 'NORA-CYB-2026-1108', product: 'Cyber Safe', method: 'Visa •••• 4419 [DEMO]', amount: 3000, status: 'Оплачено (DEMO)' }
+                ];
+                state.claims = [
+                    { id: 'CLM-2026-014', date: '2026-11-28', policy: 'NORA-CYB-2026-1108', desc: 'Проверка подозрительной SMS-рассылки с фишинговой ссылкой', status: 'Рассмотрено AI • Угроза заблокирована' }
+                ];
+                saveStorageData();
+            }
+            updateCabinetBadges();
+        }
+
+        function saveStorageData() {
+            localStorage.setItem('nora_demo_policies', JSON.stringify(state.policies));
+            localStorage.setItem('nora_demo_payments', JSON.stringify(state.payments));
+            localStorage.setItem('nora_demo_claims', JSON.stringify(state.claims));
+            updateCabinetBadges();
+        }
+
+        function updateCabinetBadges() {
+            const count = state.policies.length;
+            const b1 = document.getElementById('cabinet-badge');
+            const b2 = document.getElementById('mobile-cabinet-badge');
+            if (b1) b1.textContent = count;
+            if (b2) b2.textContent = count;
+        }
+
+        // Форматирование тенге
+        function formatKZT(num) {
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+        }
+
+        // -----------------------------------------------------------
+        // 4. НАВИГАЦИЯ И ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ
+        // -----------------------------------------------------------
+        function navigateTo(viewName, scrollTargetId = null) {
+            state.currentView = viewName;
+            document.querySelectorAll('.spa-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('view-' + viewName);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Подсветка активной ссылки
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === viewName) {
+                    btn.classList.add('bg-sky-500/15', 'text-sky-300');
+                } else {
+                    btn.classList.remove('bg-sky-500/15', 'text-sky-300');
+                }
+            });
+
+            if (viewName === 'calculator') renderCalculator();
+            if (viewName === 'wizard') renderWizard();
+            if (viewName === 'cabinet') renderCabinet();
+
+            if (scrollTargetId) {
+                setTimeout(() => {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 60);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            // Обновляем кнопки RU/KZ/EN
+            ['ru', 'kz', 'en'].forEach(l => {
+                const btn = document.getElementById('lang-' + l);
+                const mBtn = document.getElementById('m-lang-' + l);
+                if (btn) {
+                    btn.className = l === lang
+                        ? 'lang-btn px-2.5 py-1 rounded-lg transition bg-sky-500/25 text-sky-300'
+                        : 'lang-btn px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white';
+                }
+                if (mBtn) {
+                    mBtn.className = l === lang
+                        ? 'px-2 py-1 rounded-md bg-sky-500/25 text-sky-300'
+                        : 'px-2 py-1 rounded-md text-slate-400';
+                }
+            });
+
+            // Переводим элементы с data-i18n
+            const dict = TRANSLATIONS[lang] || TRANSLATIONS.ru;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            // Перерисовываем карточки продуктов и текущее представление
+            renderHomeProducts();
+            if (state.currentView === 'product') openProductDetail(state.selectedProduct, false);
+            if (state.currentView === 'calculator') renderCalculator();
+            if (state.currentView === 'wizard') renderWizard();
+            lucide.createIcons();
+        }
+
+        // -----------------------------------------------------------
+        // 5. ГЛАВНАЯ И ДЕТАЛЬНЫЕ СТРАНИЦЫ 6 ПРОДУКТОВ
+        // -----------------------------------------------------------
+        function renderHomeProducts() {
+            const grid = document.getElementById('home-products-grid');
+            const dropdown = document.getElementById('header-products-dropdown');
+            const lang = state.lang;
+            const dict = TRANSLATIONS[lang];
+
+            if (grid) {
+                grid.innerHTML = Object.values(PRODUCTS).map(p => {
+                    const isPink = p.accent === 'pink';
+                    const badgeClass = isPink
+                        ? 'bg-pink-500/15 text-pink-300 border-pink-400/30'
+                        : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+                    const iconColor = isPink ? 'text-pink-400' : 'text-sky-400';
+
+                    return `
+                        <div class="glass glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-slate-950/80 border border-sky-400/20 flex items-center justify-center ${iconColor}">
+                                        <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeClass}">
+                                        ${p.priceLabel[lang]}
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-white mb-2">${p.name}</h3>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                                    ${p.tagline[lang]}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-800/80 flex items-center gap-2.5">
+                                <button onclick="openProductDetail('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-slate-700 text-xs font-semibold text-white transition">
+                                    ${dict.btn_details}
+                                </button>
+                                <button onclick="startWizard('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl nora-btn-primary text-xs font-semibold text-white flex items-center justify-center gap-1">
+                                    <span>${dict.btn_apply_now}</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (dropdown) {
+                dropdown.innerHTML = Object.values(PRODUCTS).map(p => `
+                    <button onclick="openProductDetail('${p.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-sky-500/15 text-left transition group">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="${p.icon}" class="w-4 h-4 text-sky-400 group-hover:text-pink-400"></i>
+                            <span class="text-xs font-semibold text-white">${p.name}</span>
+                        </div>
+                        <span class="text-[11px] text-sky-300">${p.priceLabel[lang]}</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function openProductDetail(productId, shouldScroll = true) {
+            state.selectedProduct = productId;
+            const p = PRODUCTS[productId];
+            const lang = state.lang;
+            const container = document.getElementById('product-detail-container');
+
+            container.innerHTML = `
+                <div class="glass-strong rounded-3xl p-6 sm:p-10 border border-sky-400/25 shadow-2xl">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+                        <div class="flex items-start gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-pink-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
+                                <i data-lucide="${p.icon}" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold mb-1.5">
+                                    NORA ${p.code} SHIELD
+                                </div>
+                                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">${p.name}</h1>
+                                <p class="text-slate-300 text-sm sm:text-base mt-1">${p.tagline[lang]}</p>
+                            </div>
+                        </div>
+
+                        <div class="glass p-5 rounded-2xl border border-pink-400/30 text-left lg:text-right shrink-0">
+                            <div class="text-xs text-slate-400">Ориентировочный тариф</div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold nora-gradient-text my-0.5">${p.priceLabel[lang]}</div>
+                            <div class="text-[11px] text-sky-300">Онлайн-выпуск за 3 минуты</div>
+                        </div>
+                    </div>
+
+                    <!-- Описание -->
+                    <div class="py-6 border-b border-slate-800">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">О программе страхования</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">${p.description[lang]}</p>
+                    </div>
+
+                    <!-- Покрытие и Исключения -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-6 border-b border-slate-800">
+                        <div class="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/25">
+                            <h4 class="font-display font-bold text-base text-emerald-300 flex items-center gap-2 mb-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i> Что покрывает полис
+                            </h4>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                                ${p.coverage.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-rose-950/20 border border-rose-500/25">
+                            <h4 class="font-display font-bold text-base text-rose-300 flex items-center gap-2 mb-3">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i> Основные исключения
+                            </h4>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                                ${p.exclusions.map(item => `<li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Условия и Документы -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 py-6">
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white mb-2 flex items-center gap-2">
+                                <i data-lucide="file-text" class="w-4 h-4 text-sky-400"></i> Условия страхования
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.conditions}</p>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white mb-2 flex items-center gap-2">
+                                <i data-lucide="folder-check" class="w-4 h-4 text-pink-400"></i> Необходимые документы
+                            </h4>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                                ${p.documents.map(doc => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>${doc}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center gap-3.5">
+                        <button onclick="startWizard('${p.id}')" class="w-full sm:w-auto px-8 py-4 rounded-2xl nora-btn-primary text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <span>Оформить страховку онлайн</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openCalculatorWith('${p.id}')" class="w-full sm:w-auto px-6 py-4 rounded-2xl glass border border-sky-400/30 hover:border-sky-300 text-white font-semibold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4 text-sky-400"></i>
+                            <span>Рассчитать в калькуляторе</span>
+                        </button>
+                        <button onclick="askNoriAboutProduct('${p.id}')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/35 text-pink-200 font-semibold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Спросить NORI</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            navigateTo('product');
+            if (!shouldScroll) lucide.createIcons();
+        }
+
+        // -----------------------------------------------------------
+        // 6. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР И СРАВНЕНИЕ ПАРТНЁРОВ
+        // -----------------------------------------------------------
+        function openCalculatorWith(productId) {
+            state.selectedProduct = productId;
+            navigateTo('calculator');
+        }
+
+        function calculateQuote(productId) {
+            const p = state.calcParams[productId];
+            let base = PRODUCTS[productId].basePrice;
+            let coverageText = '5 000 000 ₸';
+
+            if (productId === 'travel') {
+                const regionMult = p.region === 'world' ? 1.6 : (p.region === 'schengen' ? 1.25 : 1.0);
+                const sportMult = p.sport ? 1.35 : 1.0;
+                base = 350 * p.days * p.travelers * regionMult * sportMult;
+                if (base < 2500) base = 2500;
+                coverageText = p.region === 'schengen' ? '25 000 000 ₸ (50 000 €)' : '15 000 000 ₸ (30 000 $)';
+            } else if (productId === 'health') {
+                const tierMult = p.tier === 'premium' ? 2.4 : (p.tier === 'plus' ? 1.6 : 1.0);
+                const ageMult = p.age > 45 ? 1.3 : 1.0;
+                const dentalAdd = p.dental ? 2500 : 0;
+                base = 5000 * tierMult * ageMult + dentalAdd;
+                coverageText = p.tier === 'premium' ? '10 000 000 ₸ / год' : (p.tier === 'plus' ? '5 000 000 ₸ / год' : '2 500 000 ₸ / год');
+            } else if (productId === 'home') {
+                const cityMult = p.city === 'almaty' ? 1.2 : 1.0;
+                base = (p.area * 45 + (p.sum / 1000000) * 120) * cityMult;
+                if (base < 3500) base = 3500;
+                coverageText = formatKZT(p.sum);
+            } else if (productId === 'auto') {
+                const valRate = (p.carValue * 0.0018);
+                const expMult = p.experience === 'under3' ? 1.25 : 1.0;
+                const franMult = p.franchise === 0 ? 1.2 : (p.franchise === 2 ? 0.85 : 1.0);
+                base = Math.max(12000, valRate * expMult * franMult);
+                coverageText = formatKZT(p.carValue);
+            } else if (productId === 'accident') {
+                const sportMult = p.sport ? 1.4 : 1.0;
+                base = Math.max(2000, (p.sum / 1000000) * 1100 * sportMult);
+                coverageText = formatKZT(p.sum);
+            } else if (productId === 'cyber') {
+                base = Math.max(3000, p.cards * 900 + (p.sum / 1000000) * 1500);
+                coverageText = formatKZT(p.sum);
+            }
+
+            base = Math.round(base / 50) * 50;
+
+            // Генерация 4 сравнительных предложений от партнёров [DEMO]
+            const partners = [
+                {
+                    id: 'nora-direct',
+                    name: 'NORA Direct [DEMO]',
+                    badge: 'AI Рекомендация',
+                    rating: '4.9 ★',
+                    payoutSpeed: 'Выплата до 24 часов',
+                    franchise: productId === 'auto' ? `${p.franchise}%` : '0 ₸ (без франшизы)',
+                    ecp: true,
+                    price: base,
+                    coverage: coverageText
+                },
+                {
+                    id: 'nomad-tech',
+                    name: 'Nomad Tech Insurance [DEMO]',
+                    badge: 'Оптимальный',
+                    rating: '4.8 ★',
+                    payoutSpeed: '1–3 рабочих дня',
+                    franchise: '0 ₸',
+                    ecp: true,
+                    price: Math.round((base * 1.08) / 50) * 50,
+                    coverage: coverageText
+                },
+                {
+                    id: 'freedom-partner',
+                    name: 'Freedom Digital Partner [DEMO]',
+                    badge: 'Кэшбэк баллами',
+                    rating: '4.8 ★',
+                    payoutSpeed: '1–2 рабочих дня',
+                    franchise: '10 000 ₸',
+                    ecp: true,
+                    price: Math.round((base * 0.96) / 50) * 50,
+                    coverage: coverageText
+                },
+                {
+                    id: 'eurasia-pro',
+                    name: 'Eurasia Pro Shield [DEMO]',
+                    badge: 'Макс. лимит',
+                    rating: '4.7 ★',
+                    payoutSpeed: '2–5 рабочих дней',
+                    franchise: '0 ₸',
+                    ecp: true,
+                    price: Math.round((base * 1.18) / 50) * 50,
+                    coverage: coverageText + ' (+20% лимит)'
+                }
+            ];
+
+            return partners.sort((a, b) => a.price - b.price);
+        }
+
+        function renderCalculator() {
+            const tabsEl = document.getElementById('calc-product-tabs');
+            const formEl = document.getElementById('calc-dynamic-form');
+            const pid = state.selectedProduct;
+            const p = state.calcParams[pid];
+
+            // Табы продуктов
+            tabsEl.innerHTML = Object.values(PRODUCTS).map(item => {
+                const active = item.id === pid;
+                return `
+                    <button onclick="selectCalcProduct('${item.id}')" class="p-3 rounded-2xl border text-left transition flex items-center gap-2.5 ${active ? 'bg-gradient-to-r from-sky-500/25 to-pink-500/20 border-sky-400 text-white shadow-lg' : 'glass border-slate-800 text-slate-400 hover:text-white'}">
+                        <i data-lucide="${item.icon}" class="w-4 h-4 ${active ? 'text-sky-300' : 'text-slate-400'} shrink-0"></i>
+                        <span class="text-xs font-bold truncate">${item.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Динамические поля формы под каждый вид страхования
+            let fieldsHtml = '';
+            if (pid === 'travel') {
+                fieldsHtml = `
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Направление поездки</label>
+                        <select onchange="updateCalcParam('travel', 'region', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="cis" ${p.region === 'cis' ? 'selected' : ''}>СНГ / Турция / ОАЭ</option>
+                            <option value="schengen" ${p.region === 'schengen' ? 'selected' : ''}>Страны Шенгена / Европа</option>
+                            <option value="world" ${p.region === 'world' ? 'selected' : ''}>Весь мир (вкл. США, Канаду, Азию)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Длительность поездки</span>
+                            <span class="font-bold text-sky-300">${p.days} дней</span>
+                        </div>
+                        <input type="range" min="3" max="60" value="${p.days}" oninput="updateCalcParam('travel', 'days', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Количество путешественников</label>
+                        <select onchange="updateCalcParam('travel', 'travelers', Number(this.value))" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="1" ${p.travelers === 1 ? 'selected' : ''}>1 взрослый</option>
+                            <option value="2" ${p.travelers === 2 ? 'selected' : ''}>2 человека (пара)</option>
+                            <option value="4" ${p.travelers === 4 ? 'selected' : ''}>Семья (до 4 человек)</option>
+                        </select>
+                    </div>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer">
+                        <input type="checkbox" ${p.sport ? 'checked' : ''} onchange="updateCalcParam('travel', 'sport', this.checked)" class="rounded accent-pink-500">
+                        <span class="text-xs text-slate-200">Активный отдых и горные лыжи (+35%)</span>
+                    </label>
+                `;
+            } else if (pid === 'health') {
+                fieldsHtml = `
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Уровень программы</label>
+                        <select onchange="updateCalcParam('health', 'tier', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="basic" ${p.tier === 'basic' ? 'selected' : ''}>Health Basic (Телемедицина + Терапевт)</option>
+                            <option value="plus" ${p.tier === 'plus' ? 'selected' : ''}>Health Plus (Узкие специалисты + Анализы)</option>
+                            <option value="premium" ${p.tier === 'premium' ? 'selected' : ''}>Health Premium (VIP клиники + Чекап)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Возраст застрахованного</span>
+                            <span class="font-bold text-sky-300">${p.age} лет</span>
+                        </div>
+                        <input type="range" min="18" max="65" value="${p.age}" oninput="updateCalcParam('health', 'age', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer">
+                        <input type="checkbox" ${p.dental ? 'checked' : ''} onchange="updateCalcParam('health', 'dental', this.checked)" class="rounded accent-pink-500">
+                        <span class="text-xs text-slate-200">Добавить пакет стоматологии (+2 500 ₸/мес)</span>
+                    </label>
+                `;
+            } else if (pid === 'home') {
+                fieldsHtml = `
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Город расположения объекта</label>
+                        <select onchange="updateCalcParam('home', 'city', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="almaty" ${p.city === 'almaty' ? 'selected' : ''}>г. Алматы (вкл. сейсмориски)</option>
+                            <option value="astana" ${p.city === 'astana' ? 'selected' : ''}>г. Астана</option>
+                            <option value="other" ${p.city === 'other' ? 'selected' : ''}>Другой город Казахстана</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Площадь квартиры / дома</span>
+                            <span class="font-bold text-sky-300">${p.area} м²</span>
+                        </div>
+                        <input type="range" min="30" max="250" step="5" value="${p.area}" oninput="updateCalcParam('home', 'area', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Страховая сумма покрытия</label>
+                        <select onchange="updateCalcParam('home', 'sum', Number(this.value))" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="10000000" ${p.sum === 10000000 ? 'selected' : ''}>10 000 000 ₸</option>
+                            <option value="15000000" ${p.sum === 15000000 ? 'selected' : ''}>15 000 000 ₸</option>
+                            <option value="25000000" ${p.sum === 25000000 ? 'selected' : ''}>25 000 000 ₸</option>
+                        </select>
+                    </div>
+                `;
+            } else if (pid === 'auto') {
+                fieldsHtml = `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Рыночная стоимость авто</span>
+                            <span class="font-bold text-sky-300">${formatKZT(p.carValue)}</span>
+                        </div>
+                        <input type="range" min="4000000" max="35000000" step="1000000" value="${p.carValue}" oninput="updateCalcParam('auto', 'carValue', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Стаж вождения</label>
+                        <select onchange="updateCalcParam('auto', 'experience', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="3plus" ${p.experience === '3plus' ? 'selected' : ''}>Более 3 лет (опытный водитель)</option>
+                            <option value="under3" ${p.experience === 'under3' ? 'selected' : ''}>Менее 3 лет</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Франшиза по ущербу</label>
+                        <select onchange="updateCalcParam('auto', 'franchise', Number(this.value))" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="0" ${p.franchise === 0 ? 'selected' : ''}>0% (полное возмещение с 1-го тенге)</option>
+                            <option value="1" ${p.franchise === 1 ? 'selected' : ''}>1% (оптимальный баланс цены)</option>
+                            <option value="2" ${p.franchise === 2 ? 'selected' : ''}>2% (выгодный тариф -15%)</option>
+                        </select>
+                    </div>
+                `;
+            } else if (pid === 'accident') {
+                fieldsHtml = `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Страховая сумма выплаты</span>
+                            <span class="font-bold text-sky-300">${formatKZT(p.sum)}</span>
+                        </div>
+                        <input type="range" min="1000000" max="10000000" step="500000" value="${p.sum}" oninput="updateCalcParam('accident', 'sum', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800 cursor-pointer">
+                        <input type="checkbox" ${p.sport ? 'checked' : ''} onchange="updateCalcParam('accident', 'sport', this.checked)" class="rounded accent-pink-500">
+                        <span class="text-xs text-slate-200">Включить защиту при занятиях спортом</span>
+                    </label>
+                `;
+            } else if (pid === 'cyber') {
+                fieldsHtml = `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-slate-300">Количество защищаемых карт РК</span>
+                            <span class="font-bold text-sky-300">${p.cards} карты</span>
+                        </div>
+                        <input type="range" min="1" max="5" value="${p.cards}" oninput="updateCalcParam('cyber', 'cards', Number(this.value))" class="w-full accent-sky-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-300 block mb-1.5">Лимит возмещения по киберрискам</label>
+                        <select onchange="updateCalcParam('cyber', 'sum', Number(this.value))" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                            <option value="1000000" ${p.sum === 1000000 ? 'selected' : ''}>1 000 000 ₸</option>
+                            <option value="2500000" ${p.sum === 2500000 ? 'selected' : ''}>2 500 000 ₸</option>
+                            <option value="5000000" ${p.sum === 5000000 ? 'selected' : ''}>5 000 000 ₸</option>
+                        </select>
+                    </div>
+                `;
+            }
+
+            formEl.innerHTML = fieldsHtml;
+
+            // Обновляем предложения
+            const offers = calculateQuote(pid);
+            document.getElementById('calc-best-price').textContent = formatKZT(offers[0].price);
+            document.getElementById('calc-price-period').textContent = PRODUCTS[pid].period[state.lang];
+
+            const offersEl = document.getElementById('calc-offers-list');
+            offersEl.innerHTML = offers.map((offer, idx) => `
+                <div class="glass glass-card-hover rounded-2xl p-5 border ${idx === 0 ? 'border-sky-400/50' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-display font-bold text-base text-white">${offer.name}</span>
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${idx === 0 ? 'bg-pink-500/20 text-pink-300 border border-pink-400/30' : 'bg-sky-500/15 text-sky-300'}">${offer.badge}</span>
+                            <span class="text-xs text-amber-300 font-semibold">${offer.rating}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
+                            <span>Покрытие: <strong class="text-slate-200">${offer.coverage}</strong></span>
+                            <span>Франшиза: <strong class="text-slate-200">${offer.franchise}</strong></span>
+                            <span>${offer.payoutSpeed}</span>
+                            <span class="text-emerald-400">✓ ЭЦП / SMS</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-800 shrink-0">
+                        <div class="text-left sm:text-right">
+                            <div class="font-display font-extrabold text-xl text-white">${formatKZT(offer.price)}</div>
+                            <div class="text-[10px] text-slate-400">DEMO тариф</div>
+                        </div>
+                        <button onclick='selectOfferAndStartWizard(${JSON.stringify(offer)})' class="px-5 py-2.5 rounded-xl nora-btn-primary text-white text-xs font-bold shrink-0">
+                            Выбрать
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectCalcProduct(pid) {
+            state.selectedProduct = pid;
+            renderCalculator();
+        }
+
+        function updateCalcParam(pid, key, val) {
+            state.calcParams[pid][key] = val;
+            renderCalculator();
+        }
+
+        // -----------------------------------------------------------
+        // 7. 10-ШАГОВЫЙ МАСТЕР ОНЛАЙН-ОФОРМЛЕНИЯ (DEMO WIZARD)
+        // -----------------------------------------------------------
+        const WIZARD_STEP_NAMES = [
+            '1. Выбор вида страхования',
+            '2. Онлайн-анкета параметров',
+            '3. Предварительный расчёт стоимости',
+            '4. Сравнение предложений партнёров',
+            '5. Подтверждение выбранного варианта',
+            '6. Персональные данные страхователя',
+            '7. Ознакомление с проектом договора',
+            '8. Электронное подписание (ЭЦП / SMS)',
+            '9. Демонстрационная оплата (₸)',
+            '10. Выпуск электронного полиса (DEMO)'
+        ];
+
+        function startWizard(productId = null) {
+            if (productId) state.selectedProduct = productId;
+            state.wizardStep = productId ? 2 : 1;
+            state.wizardData.signed = false;
+            state.wizardData.issuedPolicy = null;
+            navigateTo('wizard');
+        }
+
+        function selectOfferAndStartWizard(offer) {
+            state.selectedOffer = offer;
+            state.wizardStep = 5;
+            navigateTo('wizard');
+        }
+
+        function goWizardStep(step) {
+            state.wizardStep = Math.max(1, Math.min(10, step));
+            renderWizard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fillDemoPersonalData() {
+            state.wizardData.fullName = 'Сатпаева Айгерим Нурлановна';
+            state.wizardData.iin = '940512450182';
+            state.wizardData.phone = '+7 (777) 555-34-12';
+            state.wizardData.email = 'aigerim.demo@nora-insure.kz';
+            state.wizardData.address = 'г. Алматы, Бостандыкский р-н, мкр. Орбита-3, д. 14';
+            renderWizard();
+            showToast('Тестовые данные страхователя (DEMO) заполнены');
+        }
+
+        function signDemoDocument() {
+            const method = state.wizardData.signMethod;
+            const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
+            state.wizardData.signed = true;
+            state.wizardData.signHash = method === 'ecp'
+                ? `NCALAYER-ECP-KZ-${randomHex}-DEMO`
+                : `SMS-OTP-VERIFIED-${randomHex}-DEMO`;
+            renderWizard();
+            showToast('Документ успешно подписан электронным способом (DEMO)');
+        }
+
+        function completeDemoPaymentAndIssue() {
+            const pid = state.selectedProduct;
+            const prod = PRODUCTS[pid];
+            const offers = calculateQuote(pid);
+            const chosen = state.selectedOffer || offers[0];
+            const randNum = Math.floor(1000 + Math.random() * 9000);
+
+            const today = new Date();
+            const end = new Date();
+            end.setFullYear(today.getFullYear() + 1);
+
+            const newPolicy = {
+                number: `NORA-${prod.code}-2026-${randNum}`,
+                productId: pid,
+                productName: prod.name,
+                partner: chosen.name,
+                holder: state.wizardData.fullName || 'Демо Клиент NORA',
+                iin: state.wizardData.iin || '900101300123',
+                price: chosen.price,
+                coverage: chosen.coverage,
+                startDate: today.toISOString().split('T')[0],
+                endDate: end.toISOString().split('T')[0],
+                status: 'active',
+                signHash: state.wizardData.signHash || 'DEMO-SIGN-OK'
+            };
+
+            state.wizardData.issuedPolicy = newPolicy;
+            state.policies.unshift(newPolicy);
+            state.payments.unshift({
+                id: 'PAY-' + Math.floor(10000 + Math.random() * 90000),
+                date: newPolicy.startDate,
+                policy: newPolicy.number,
+                product: newPolicy.productName,
+                method: state.wizardData.payMethod === 'kaspi' ? 'Kaspi QR [DEMO]' : 'Банковская карта [DEMO]',
+                amount: newPolicy.price,
+                status: 'Оплачено (DEMO)'
+            });
+
+            saveStorageData();
+            goWizardStep(10);
+            showToast('Электронный полис DEMO выпущен и сохранён в Личный кабинет!');
+        }
+
+        function renderWizard() {
+            const step = state.wizardStep;
+            const pid = state.selectedProduct;
+            const prod = PRODUCTS[pid];
+            const offers = calculateQuote(pid);
+            if (!state.selectedOffer || state.selectedOffer.coverage !== offers[0].coverage) {
+                state.selectedOffer = offers[0];
+            }
+
+            // Прогресс-бар
+            document.getElementById('wizard-step-label').textContent = `Шаг ${step} из 10: ${WIZARD_STEP_NAMES[step - 1].replace(/^\d+\.\s*/, '')}`;
+            document.getElementById('wizard-percent').textContent = `${step * 10}%`;
+            document.getElementById('wizard-progress-bar').style.width = `${step * 10}%`;
+
+            document.getElementById('wizard-steps-dots').innerHTML = Array.from({ length: 10 }, (_, i) => {
+                const sNum = i + 1;
+                const active = sNum <= step;
+                return `<div title="${WIZARD_STEP_NAMES[i]}" class="h-1.5 rounded-full ${active ? 'bg-sky-400' : 'bg-slate-800'}"></div>`;
+            }).join('');
+
+            const card = document.getElementById('wizard-content-card');
+            let html = '';
+
+            // ШАГ 1: Выбор вида страхования
+            if (step === 1) {
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 1. Выберите вид страхования</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Нажмите на подходящую программу для заполнения онлайн-анкеты.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        ${Object.values(PRODUCTS).map(item => `
+                            <button onclick="state.selectedProduct='${item.id}'; goWizardStep(2)" class="p-5 rounded-2xl border text-left transition ${item.id === pid ? 'bg-sky-500/15 border-sky-400' : 'glass border-slate-800 hover:border-sky-400/50'}">
+                                <div class="flex items-center justify-between mb-3">
+                                    <i data-lucide="${item.icon}" class="w-6 h-6 text-sky-400"></i>
+                                    <span class="text-xs font-bold text-pink-300">${item.priceLabel.ru}</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-white">${item.name}</div>
+                                <div class="text-xs text-slate-400 mt-1">${item.tagline.ru}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            // ШАГ 2: Онлайн-анкета параметров
+            else if (step === 2) {
+                const p = state.calcParams[pid];
+                html = `
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-sky-300 font-semibold uppercase">${prod.name}</span>
+                            <h2 class="font-display text-2xl font-bold text-white">Шаг 2. Онлайн-анкета параметров</h2>
+                        </div>
+                        <button onclick="goWizardStep(1)" class="text-xs text-slate-400 hover:text-white underline">Сменить продукт</button>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Укажите основные параметры для точного подбора тарифов.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800">
+                            <label class="text-xs text-slate-400 block mb-1.5">Срок действия полиса</label>
+                            <select class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                <option>12 месяцев (стандарт)</option>
+                                <option>6 месяцев</option>
+                                <option>На период поездки / события</option>
+                            </select>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800">
+                            <label class="text-xs text-slate-400 block mb-1.5">Территория покрытия</label>
+                            <select class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                                <option>${pid === 'travel' ? 'Весь мир / Шенген' : 'Республика Казахстан (все регионы)'}</option>
+                            </select>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 sm:col-span-2">
+                            <label class="text-xs text-slate-400 block mb-1.5">Дополнительная защита (AI-опции)</label>
+                            <div class="flex flex-wrap gap-3 mt-1">
+                                <label class="flex items-center gap-2 text-xs text-slate-200 bg-slate-900 px-3 py-2 rounded-xl border border-slate-700">
+                                    <input type="checkbox" checked class="accent-sky-400"> Круглосуточный ассистанс NORI 24/7
+                                </label>
+                                <label class="flex items-center gap-2 text-xs text-slate-200 bg-slate-900 px-3 py-2 rounded-xl border border-slate-700">
+                                    <input type="checkbox" checked class="accent-pink-400"> Ускоренное онлайн-урегулирование
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(1)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                        <button onclick="goWizardStep(3)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Рассчитать стоимость →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 3: Предварительный расчёт стоимости
+            else if (step === 3) {
+                const best = offers[0];
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 3. Предварительный расчёт стоимости</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">AI-движок NORA проанализировал ваши параметры и сформировал базовую оценку в тенге.</p>
+
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-sky-500/15 to-pink-500/15 border border-sky-400/30 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-sky-300 font-semibold uppercase">${prod.name} • DEMO расчёт</div>
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">${formatKZT(best.price)}</div>
+                            <div class="text-xs text-slate-300 mt-1">Страховое покрытие: <strong>${best.coverage}</strong></div>
+                        </div>
+                        <div class="text-xs text-slate-300 bg-slate-950/60 p-4 rounded-xl border border-slate-800 max-w-xs">
+                            В стоимость включены: выпуск электронного полиса, проверка по реестрам и поддержка NORI AI.
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(2)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Изменить параметры</button>
+                        <button onclick="goWizardStep(4)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Сравнить предложения компаний →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 4: Сравнение предложений страховых компаний
+            else if (step === 4) {
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 4. Сравнение предложений партнёров</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Выберите подходящую страховую компанию по цене, скорости выплат и условиям франшизы.</p>
+
+                    <div class="space-y-3.5 mb-6">
+                        ${offers.map((o, idx) => `
+                            <div class="p-4 rounded-2xl border ${state.selectedOffer.id === o.id ? 'bg-sky-500/15 border-sky-400' : 'bg-slate-950/60 border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-white text-sm">${o.name}</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-pink-500/20 text-pink-300">${o.badge}</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-1">Франшиза: ${o.franchise} • ${o.payoutSpeed} • Рейтинг ${o.rating}</div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4">
+                                    <span class="font-display font-bold text-lg text-sky-300">${formatKZT(o.price)}</span>
+                                    <button onclick='state.selectedOffer=${JSON.stringify(o)}; goWizardStep(5)' class="px-4 py-2 rounded-xl nora-btn-primary text-xs font-bold text-white">Выбрать</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(3)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 5: Подтверждение выбранного варианта
+            else if (step === 5) {
+                const o = state.selectedOffer;
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 5. Подтверждение условий полиса</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Проверьте выбранный тариф перед вводом персональных данных.</p>
+
+                    <div class="p-5 rounded-2xl bg-slate-950/75 border border-sky-400/30 space-y-3 mb-6 text-sm">
+                        <div class="flex justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-400">Программа страхования:</span>
+                            <span class="font-bold text-white">${prod.name}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-400">Страховой партнёр:</span>
+                            <span class="font-semibold text-sky-300">${o.name}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-400">Страховое покрытие:</span>
+                            <span class="font-semibold text-white">${o.coverage}</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-800 pb-2">
+                            <span class="text-slate-400">Франшиза:</span>
+                            <span class="text-slate-200">${o.franchise}</span>
+                        </div>
+                        <div class="flex justify-between pt-1">
+                            <span class="text-slate-300 font-semibold">Итого к оплате (DEMO):</span>
+                            <span class="font-display font-extrabold text-xl text-pink-400">${formatKZT(o.price)}</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(4)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Другие предложения</button>
+                        <button onclick="goWizardStep(6)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Перейти к вводу данных →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 6: Персональные данные страхователя
+            else if (step === 6) {
+                const d = state.wizardData;
+                html = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-white">Шаг 6. Данные страхователя</h2>
+                            <p class="text-xs sm:text-sm text-slate-400">Заполните анкету или используйте кнопку автозаполнения DEMO.</p>
+                        </div>
+                        <button type="button" onclick="fillDemoPersonalData()" class="px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/40 text-pink-200 text-xs font-semibold self-start">
+                            ✨ Заполнить тестовыми данными DEMO
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">ФИО по удостоверению личности *</label>
+                            <input type="text" value="${d.fullName}" oninput="state.wizardData.fullName=this.value" placeholder="Иванов Иван Иванович" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">ИИН (12 цифр) *</label>
+                            <input type="text" maxlength="12" value="${d.iin}" oninput="state.wizardData.iin=this.value" placeholder="900101300123" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Мобильный телефон (для SMS и полиса) *</label>
+                            <input type="tel" value="${d.phone}" oninput="state.wizardData.phone=this.value" placeholder="+7 (777) 000-00-00" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Электронная почта (для отправки e-Полиса) *</label>
+                            <input type="email" value="${d.email}" oninput="state.wizardData.email=this.value" placeholder="client@example.kz" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="text-xs text-slate-300 block mb-1">Адрес регистрации / проживания</label>
+                            <input type="text" value="${d.address}" oninput="state.wizardData.address=this.value" placeholder="г. Алматы, ул. Абая, 10" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(5)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                        <button onclick="if(!state.wizardData.fullName || !state.wizardData.iin){fillDemoPersonalData();} goWizardStep(7)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Далее к договору →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 7: Ознакомление с договором и условиями
+            else if (step === 7) {
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 7. Ознакомление с проектом договора</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-4">Внимательно изучите ключевые положения электронного договора страхования (DEMO).</p>
+
+                    <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 max-h-56 overflow-y-auto text-xs text-slate-300 space-y-2.5 mb-5 leading-relaxed">
+                        <p class="font-bold text-sky-300">ПРОЕКТ ЭЛЕКТРОННОГО ДОГОВОРА СТРАХОВАНИЯ (DEMO-ОФЕРТА № NORA-2026)</p>
+                        <p>1. <strong>Предмет договора:</strong> Страховщик (${state.selectedOffer.name}) обязуется при наступлении страхового случая произвести страховую выплату Страхователю (${state.wizardData.fullName}, ИИН ${state.wizardData.iin}) в пределах страховой суммы ${state.selectedOffer.coverage}.</p>
+                        <p>2. <strong>Электронный документооборот:</strong> В соответствии с законодательством Республики Казахстан об электронном документе и электронной цифровой подписи, настоящий полис, подписанный ЭЦП или одноразовым SMS-паролем, приравнивается к документу на бумажном носителе.</p>
+                        <p>3. <strong>Обязанности сторон:</strong> Страхователь обязан уплатить страховую премию в размере ${formatKZT(state.selectedOffer.price)} и уведомить Страховщика о наступлении страхового события через платформу NORA.</p>
+                        <p class="text-pink-300">4. <strong>Статус DEMO:</strong> Данный документ сформирован в демонстрационной среде NORA для проверки пользовательского пути.</p>
+                    </div>
+
+                    <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/25 cursor-pointer mb-6">
+                        <input type="checkbox" ${state.wizardData.agreedTerms ? 'checked' : ''} onchange="state.wizardData.agreedTerms=this.checked; renderWizard()" class="mt-0.5 accent-sky-400">
+                        <span class="text-xs text-slate-200">Я ознакомился(ась) с условиями договора страхования, исключениями и даю согласие на обработку персональных данных.</span>
+                    </label>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(6)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                        <button onclick="if(!state.wizardData.agreedTerms){showToast('Подтвердите согласие с условиями договора'); return;} goWizardStep(8)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Перейти к подписанию →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 8: Электронное подписание документа
+            else if (step === 8) {
+                const d = state.wizardData;
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 8. Электронное подписание документа</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">Выберите удобный способ подписания заявления и договора (симуляция DEMO).</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <button onclick="state.wizardData.signMethod='ecp'; renderWizard()" class="p-4 rounded-2xl border text-left transition ${d.signMethod === 'ecp' ? 'bg-sky-500/15 border-sky-400' : 'bg-slate-950/60 border-slate-800'}">
+                            <div class="font-bold text-sm text-white flex items-center gap-2">
+                                <i data-lucide="key-round" class="w-4 h-4 text-sky-400"></i> ЭЦП РК (NCALayer / eGov Mobile)
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Подписание ключом AUTH/GOST (демо-симуляция).</p>
+                        </button>
+                        <button onclick="state.wizardData.signMethod='sms'; renderWizard()" class="p-4 rounded-2xl border text-left transition ${d.signMethod === 'sms' ? 'bg-pink-500/15 border-pink-400' : 'bg-slate-950/60 border-slate-800'}">
+                            <div class="font-bold text-sm text-white flex items-center gap-2">
+                                <i data-lucide="smartphone" class="w-4 h-4 text-pink-400"></i> SMS-код подтверждения (OTP)
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Подписание одноразовым кодом на номер ${d.phone}.</p>
+                        </button>
+                    </div>
+
+                    ${d.signed ? `
+                        <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 mb-6">
+                            <div class="text-xs font-bold text-emerald-300 flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Документ подписан электронным способом (DEMO)
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-300 mt-1">Цифровой отпечаток: ${d.signHash}</div>
+                        </div>
+                    ` : `
+                        <div class="mb-6">
+                            <button onclick="signDemoDocument()" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2">
+                                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                                <span>Подписать договор сейчас (DEMO)</span>
+                            </button>
+                        </div>
+                    `}
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(7)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                        <button onclick="if(!state.wizardData.signed){signDemoDocument();} goWizardStep(9)" class="px-7 py-3 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white">Перейти к оплате →</button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 9: Демонстрационная оплата в тенге ₸
+            else if (step === 9) {
+                const d = state.wizardData;
+                html = `
+                    <h2 class="font-display text-2xl font-bold text-white mb-2">Шаг 9. Оплата страхового полиса (DEMO)</h2>
+                    <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/35 text-xs text-amber-200 mb-6">
+                        <strong>ДЕМО-ОПЛАТА:</strong> В рамках демонстрации реальные банковские реквизиты не запрашиваются и списание средств не производится.
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <button onclick="state.wizardData.payMethod='kaspi'; renderWizard()" class="p-4 rounded-2xl border text-left transition ${d.payMethod === 'kaspi' ? 'bg-rose-500/15 border-rose-400' : 'bg-slate-950/60 border-slate-800'}">
+                            <div class="font-bold text-sm text-white">Kaspi QR / Kaspi Pay [DEMO]</div>
+                            <div class="text-xs text-slate-400 mt-1">Мгновенное подтверждение без комиссии</div>
+                        </button>
+                        <button onclick="state.wizardData.payMethod='card'; renderWizard()" class="p-4 rounded-2xl border text-left transition ${d.payMethod === 'card' ? 'bg-sky-500/15 border-sky-400' : 'bg-slate-950/60 border-slate-800'}">
+                            <div class="font-bold text-sm text-white">Банковская карта Visa / Mastercard [DEMO]</div>
+                            <div class="text-xs text-slate-400 mt-1">Оплата картой любого банка РК</div>
+                        </button>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between mb-6">
+                        <span class="text-sm text-slate-300">Сумма к оплате:</span>
+                        <span class="font-display text-2xl sm:text-3xl font-extrabold text-white">${formatKZT(state.selectedOffer.price)}</span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button onclick="goWizardStep(8)" class="px-5 py-3 rounded-xl glass text-xs sm:text-sm font-semibold text-slate-300">← Назад</button>
+                        <button onclick="completeDemoPaymentAndIssue()" class="px-8 py-3.5 rounded-xl nora-btn-primary text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>Подтвердить DEMO-оплату и получить полис</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            // ШАГ 10: Выпуск электронного страхового полиса (DEMO)
+            else if (step === 10) {
+                const pol = state.wizardData.issuedPolicy;
+                html = `
+                    <div class="text-center max-w-xl mx-auto mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold">ЭЛЕКТРОННЫЙ ПОЛИС ВЫПУЩЕН (DEMO)</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-3">Поздравляем! Ваш полис активен</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2">
+                            Демонстрационный полис <strong>${pol.number}</strong> сохранён в вашем Личном кабинете и подготовлен для отправки на <strong>${state.wizardData.email}</strong>.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-sky-400/30 max-w-lg mx-auto space-y-2.5 text-xs sm:text-sm mb-6">
+                        <div class="flex justify-between"><span class="text-slate-400">Номер полиса:</span><span class="font-mono font-bold text-sky-300">${pol.number}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Продукт:</span><span class="font-semibold text-white">${pol.productName}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Страхователь:</span><span class="text-white">${pol.holder}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Срок действия:</span><span class="text-white">${pol.startDate} — ${pol.endDate}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Оплачено (DEMO):</span><span class="font-bold text-pink-300">${formatKZT(pol.price)}</span></div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button onclick="openPolicyModal('${pol.number}')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl nora-btn-primary text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="file-badge" class="w-4 h-4"></i>
+                            <span>Открыть / Скачать e-Полис</span>
+                        </button>
+                        <button onclick="navigateTo('cabinet')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl glass border border-sky-400/30 text-white font-semibold text-xs sm:text-sm">
+                            Перейти в Личный кабинет
+                        </button>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // -----------------------------------------------------------
+        // 8. ЛИЧНЫЙ КАБИНЕТ ПОЛЬЗОВАТЕЛЯ
+        // -----------------------------------------------------------
+        function switchCabinetTab(tab) {
+            state.cabinetTab = tab;
+            ['policies', 'payments', 'claims'].forEach(t => {
+                const btn = document.getElementById('cab-tab-' + t);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'cab-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 flex items-center gap-2'
+                        : 'cab-tab px-4 py-2.5 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white flex items-center gap-2';
+                }
+            });
+            renderCabinet();
+        }
+
+        function renewPolicyDemo(policyNumber) {
+            const pol = state.policies.find(p => p.number === policyNumber);
+            if (!pol) return;
+            const currentEnd = new Date(pol.endDate);
+            currentEnd.setFullYear(currentEnd.getFullYear() + 1);
+            pol.endDate = currentEnd.toISOString().split('T')[0];
+
+            state.payments.unshift({
+                id: 'PAY-' + Math.floor(10000 + Math.random() * 90000),
+                date: new Date().toISOString().split('T')[0],
+                policy: pol.number,
+                product: pol.productName + ' (Продление)',
+                method: 'Продление в 1 клик [DEMO]',
+                amount: pol.price,
+                status: 'Оплачено (DEMO)'
+            });
+
+            saveStorageData();
+            renderCabinet();
+            showToast(`Полис ${pol.number} продлён на 1 год (DEMO)!`);
+        }
+
+        function renderCabinet() {
+            const container = document.getElementById('cabinet-tab-content');
+            const tab = state.cabinetTab;
+
+            if (tab === 'policies') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        ${state.policies.map(pol => {
+                            const daysLeft = Math.max(1, Math.ceil((new Date(pol.endDate) - new Date()) / (1000 * 60 * 60 * 24)));
+                            return `
+                                <div class="glass rounded-3xl p-6 border border-sky-400/20 flex flex-col justify-between space-y-5">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="font-mono text-xs font-bold text-sky-300">${pol.number}</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                                Активен • ещё ${daysLeft} дн.
+                                            </span>
+                                        </div>
+                                        <h3 class="font-display font-bold text-xl text-white">${pol.productName}</h3>
+                                        <div class="text-xs text-slate-400 mt-0.5">${pol.partner}</div>
+
+                                        <div class="grid grid-cols-2 gap-3 mt-4 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800 text-xs">
+                                            <div>
+                                                <div class="text-slate-400">Покрытие</div>
+                                                <div class="font-semibold text-white mt-0.5">${pol.coverage}</div>
+                                            </div>
+                                            <div>
+                                                <div class="text-slate-400">Действует до</div>
+                                                <div class="font-semibold text-pink-300 mt-0.5">${pol.endDate}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-wrap gap-2 pt-2">
+                                        <button onclick="openPolicyModal('${pol.number}')" class="flex-1 py-2.5 px-3 rounded-xl nora-btn-primary text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Электронный полис
+                                        </button>
+                                        <button onclick="renewPolicyDemo('${pol.number}')" class="py-2.5 px-3.5 rounded-xl glass border border-sky-400/30 hover:border-sky-300 text-sky-200 text-xs font-semibold">
+                                            Продлить (DEMO)
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (tab === 'payments') {
+                container.innerHTML = `
+                    <div class="glass rounded-3xl overflow-hidden border border-sky-400/20">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
+                                    <tr>
+                                        <th class="p-4">ID платежа</th>
+                                        <th class="p-4">Дата</th>
+                                        <th class="p-4">Полис / Продукт</th>
+                                        <th class="p-4">Способ</th>
+                                        <th class="p-4">Сумма</th>
+                                        <th class="p-4">Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/70">
+                                    ${state.payments.map(pay => `
+                                        <tr class="hover:bg-white/[0.02]">
+                                            <td class="p-4 font-mono text-sky-300">${pay.id}</td>
+                                            <td class="p-4 text-slate-300">${pay.date}</td>
+                                            <td class="p-4"><div class="font-semibold text-white">${pay.product}</div><div class="text-xs text-slate-400">${pay.policy}</div></td>
+                                            <td class="p-4 text-slate-300">${pay.method}</td>
+                                            <td class="p-4 font-bold text-white">${formatKZT(pay.amount)}</td>
+                                            <td class="p-4"><span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300">${pay.status}</span></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (tab === 'claims') {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <p class="text-xs sm:text-sm text-slate-300">Отслеживание обращений и онлайн-подача заявлений по страховым случаям.</p>
+                            <button onclick="openClaimModal()" class="px-4 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Заявить о случае (DEMO)
+                            </button>
+                        </div>
+                        <div class="space-y-3">
+                            ${state.claims.map(c => `
+                                <div class="glass rounded-2xl p-5 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-2 text-xs mb-1">
+                                            <span class="font-mono font-bold text-pink-300">${c.id}</span>
+                                            <span class="text-slate-400">• ${c.date} • Полис ${c.policy}</span>
+                                        </div>
+                                        <div class="text-sm text-white font-medium">${c.desc}</div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold shrink-0 self-start sm:self-center">
+                                        ${c.status}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        // Модальное окно электронного полиса
+        function openPolicyModal(policyNumber) {
+            const pol = state.policies.find(p => p.number === policyNumber);
+            if (!pol) return;
+
+            document.getElementById('policy-modal-content').innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                    <div>
+                        <div class="font-display font-extrabold text-xl tracking-widest text-white">NORA <span class="text-pink-400">✦</span></div>
+                        <div class="text-xs text-sky-300">ЭЛЕКТРОННЫЙ СТРАХОВОЙ ПОЛИС (DEMO)</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-300 text-xs font-bold">DEMO CERTIFICATE</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm mb-6">
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">Номер полиса</div>
+                        <div class="font-mono font-bold text-sky-300 mt-0.5">${pol.number}</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">Программа защиты</div>
+                        <div class="font-bold text-white mt-0.5">${pol.productName}</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">Страхователь</div>
+                        <div class="font-semibold text-white mt-0.5">${pol.holder}</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">ИИН</div>
+                        <div class="font-mono text-white mt-0.5">${pol.iin}</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">Страховая сумма</div>
+                        <div class="font-bold text-emerald-300 mt-0.5">${pol.coverage}</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <div class="text-slate-400 text-xs">Период действия</div>
+                        <div class="font-semibold text-white mt-0.5">${pol.startDate} — ${pol.endDate}</div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-400/25 flex items-center justify-between gap-4 mb-6">
+                    <div class="text-xs space-y-1">
+                        <div class="font-bold text-sky-300">Электронная подпись подтверждена (DEMO)</div>
+                        <div class="font-mono text-[11px] text-slate-300">${pol.signHash}</div>
+                        <div class="text-slate-400">Страховщик: ${pol.partner}</div>
+                    </div>
+                    <!-- Векторный QR-код проверки -->
+                    <div class="w-16 h-16 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 36 36" class="w-full h-full fill-slate-950">
+                            <rect x="2" y="2" width="10" height="10"/><rect x="4" y="4" width="6" height="6" fill="#fff"/><rect x="5" y="5" width="4" height="4"/>
+                            <rect x="24" y="2" width="10" height="10"/><rect x="26" y="4" width="6" height="6" fill="#fff"/><rect x="27" y="5" width="4" height="4"/>
+                            <rect x="2" y="24" width="10" height="10"/><rect x="4" y="26" width="6" height="6" fill="#fff"/><rect x="5" y="27" width="4" height="4"/>
+                            <rect x="15" y="4" width="4" height="4"/><rect x="15" y="12" width="6" height="6"/><rect x="24" y="16" width="8" height="4"/>
+                            <rect x="14" y="22" width="5" height="5"/><rect x="23" y="24" width="10" height="10"/><rect x="26" y="27" width="4" height="4" fill="#fff"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 justify-end">
+                    <button onclick="window.print()" class="px-5 py-2.5 rounded-xl nora-btn-primary text-white text-xs font-bold flex items-center gap-2">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Печать / Сохранить PDF
+                    </button>
+                    <button onclick="closePolicyModal()" class="px-5 py-2.5 rounded-xl glass text-xs font-semibold text-slate-300">Закрыть</button>
+                </div>
+            `;
+
+            document.getElementById('policy-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePolicyModal() {
+            document.getElementById('policy-modal').classList.add('hidden');
+        }
+
+        // Модальное окно страхового случая
+        function openClaimModal() {
+            const select = document.getElementById('claim-policy-select');
+            select.innerHTML = state.policies.map(p => `<option value="${p.number}">${p.number} — ${p.productName}</option>`).join('');
+            document.getElementById('claim-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('claim-modal').classList.remove('hidden');
+        }
+
+        function closeClaimModal() {
+            document.getElementById('claim-modal').classList.add('hidden');
+        }
+
+        function submitDemoClaim(e) {
+            e.preventDefault();
+            const polNum = document.getElementById('claim-policy-select').value;
+            const date = document.getElementById('claim-date').value;
+            const desc = document.getElementById('claim-desc').value;
+
+            state.claims.unshift({
+                id: 'CLM-2026-' + Math.floor(100 + Math.random() * 900),
+                date: date,
+                policy: polNum,
+                desc: desc,
+                status: 'Принято AI-скорингом (DEMO)'
+            });
+            saveStorageData();
+            closeClaimModal();
+            renderCabinet();
+            showToast('Обращение зарегистрировано в DEMO-системе NORA!');
+        }
+
+        // -----------------------------------------------------------
+        // 9. КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ
+        // -----------------------------------------------------------
+        function toggleEditContacts() {
+            document.getElementById('contacts-edit-form').classList.toggle('hidden');
+        }
+
+        function saveContactsData() {
+            const phone = document.getElementById('edit-phone-input').value;
+            const email = document.getElementById('edit-email-input').value;
+            const address = document.getElementById('edit-address-input').value;
+
+            document.getElementById('contact-phone-val').textContent = phone;
+            document.getElementById('contact-phone-val').href = 'tel:' + phone.replace(/[^+\d]/g, '');
+            document.getElementById('contact-email-val').textContent = email;
+            document.getElementById('contact-email-val').href = 'mailto:' + email;
+            document.getElementById('contact-address-val').textContent = address;
+
+            document.getElementById('contacts-edit-form').classList.add('hidden');
+            showToast('Контактные данные обновлены!');
+        }
+
+        function submitFeedbackForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value;
+            e.target.reset();
+            showToast(`Спасибо, ${name}! Ваше обращение принято командой NORA.`);
+        }
+
+        // -----------------------------------------------------------
+        // 10. AI-КОНСУЛЬТАНТ NORI (УМНЫЙ ДИАЛОГОВЫЙ ПОМОЩНИК RU/KZ/EN)
+        // -----------------------------------------------------------
+        let noriInitialized = false;
+
+        function toggleNoriChat() {
+            const win = document.getElementById('nori-chat-window');
+            win.classList.toggle('hidden');
+            if (!noriInitialized) {
+                initNoriWelcome();
+                noriInitialized = true;
+            }
+        }
+
+        function openNoriChat() {
+            const win = document.getElementById('nori-chat-window');
+            win.classList.remove('hidden');
+            if (!noriInitialized) {
+                initNoriWelcome();
+                noriInitialized = true;
+            }
+            document.getElementById('nori-input').focus();
+        }
+
+        function initNoriWelcome() {
+            appendNoriMessage('ai', `Сәлем! Привет! Я <strong>NORI</strong> — персональный AI-консультант платформы NORA.<br><br>Помогу подобрать полис из 6 программ (Travel, Health, Home, Auto, Accident, Cyber), объясню исключения и проведу через онлайн-оформление в тенге (₸). Чем помочь?`);
+        }
+
+        function appendNoriMessage(sender, htmlText, actionBtn = null) {
+            const box = document.getElementById('nori-messages');
+            const div = document.createElement('div');
+            div.className = sender === 'user'
+                ? 'flex justify-end'
+                : 'flex justify-start';
+
+            if (sender === 'user') {
+                div.innerHTML = `
+                    <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow">
+                        ${htmlText}
+                    </div>
+                `;
+            } else {
+                div.innerHTML = `
+                    <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-900/95 border border-sky-400/25 text-slate-200 space-y-2 shadow">
+                        <div>${htmlText}</div>
+                        ${actionBtn ? `<div>${actionBtn}</div>` : ''}
+                    </div>
+                `;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendNoriChip(text) {
+            document.getElementById('nori-input').value = text;
+            processNoriQuery(text);
+            document.getElementById('nori-input').value = '';
+        }
+
+        function handleNoriSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('nori-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            processNoriQuery(text);
+        }
+
+        function askNoriAboutProduct(productId) {
+            openNoriChat();
+            const p = PRODUCTS[productId];
+            processNoriQuery(`Расскажи подробнее про ${p.name}`);
+        }
+
+        function askNoriAboutCalc() {
+            openNoriChat();
+            const p = PRODUCTS[state.selectedProduct];
+            processNoriQuery(`Как рассчитать ${p.name}?`);
+        }
+
+        function processNoriQuery(rawText) {
+            appendNoriMessage('user', rawText);
+            const q = rawText.toLowerCase();
+
+            // Определение казахского языка по ключевым словам
+            const isKz = /[әіңғүұқөһ]|қалай|сақтандыру|құжат|баға|сәлем/.test(q);
+
+            setTimeout(() => {
+                let reply = '';
+                let btn = null;
+
+                if (q.includes('travel') || q.includes('путеш') || q.includes('виз') || q.includes('шенген') || q.includes('саяхат')) {
+                    reply = isKz
+                        ? '<strong>Travel Protect</strong> — саяхатқа арналған тамаша таңдау (<strong>2 500 ₸ бастап</strong>). Шенген визасына жарамды, шұғыл медицина мен багажды өтейді.'
+                        : 'Для поездок рекомендую <strong>Travel Protect</strong> (<strong>от 2 500 ₸</strong>). Покрывает экстренную медицину за рубежом, задержку рейса и багаж. Подходит для визы.';
+                    btn = `<button onclick="startWizard('travel')" class="mt-1 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold">Оформить Travel Protect →</button>`;
+                }
+                else if (q.includes('auto') || q.includes('авто') || q.includes('машин') || q.includes('каско') || q.includes('көлік')) {
+                    reply = isKz
+                        ? '<strong>Auto Protect</strong> (<strong>12 000 ₸/ай бастап</strong>) — көлігіңізді ЖКО, бұршақ және ұрлықтан қорғайтын цифрлық КАСКО.'
+                        : '<strong>Auto Protect</strong> (<strong>от 12 000 ₸/мес</strong>) — цифровое КАСКО от ДТП по любой вине, града и угона. Видеоосмотр через смартфон за 5 минут.';
+                    btn = `<button onclick="startWizard('auto')" class="mt-1 px-3 py-1.5 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-semibold">Оформить Auto Protect →</button>`;
+                }
+                else if (q.includes('home') || q.includes('квартир') || q.includes('дом') || q.includes('имущ') || q.includes('пәтер') || q.includes('үй')) {
+                    reply = isKz
+                        ? '<strong>Home Protect</strong> (<strong>3 500 ₸/ай бастап</strong>) пәтерді су басудан, өрттен, жер сілкінісінен және көршілер алдындағы жауапкершіліктен қорғайды.'
+                        : '<strong>Home Protect</strong> (<strong>от 3 500 ₸/мес</strong>) защитит квартиру от затопления, пожара, землетрясений и покроет ущерб соседям до 3 000 000 ₸.';
+                    btn = `<button onclick="startWizard('home')" class="mt-1 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold">Оформить Home Protect →</button>`;
+                }
+                else if (q.includes('health') || q.includes('здоров') || q.includes('мед') || q.includes('врач') || q.includes('денсаулық')) {
+                    reply = isKz
+                        ? '<strong>Health Basic</strong> (<strong>5 000 ₸/ай бастап</strong>) — 24/7 онлайн-дәрігер кеңесі және серіктес клиникаларда кезексіз қабылдау.'
+                        : '<strong>Health Basic</strong> (<strong>от 5 000 ₸/мес</strong>) даёт безлимитную телемедицину 24/7, приёмы врачей без очередей и лабораторную диагностику.';
+                    btn = `<button onclick="startWizard('health')" class="mt-1 px-3 py-1.5 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-semibold">Оформить Health Basic →</button>`;
+                }
+                else if (q.includes('cyber') || q.includes('кибер') || q.includes('карт') || q.includes('мошен') || q.includes('алаяқ')) {
+                    reply = isKz
+                        ? '<strong>Cyber Safe</strong> (<strong>3 000 ₸/ай бастап</strong>) банк карталарыңызды фишингтен және рұқсатсыз ақша шешуден қорғайды.'
+                        : '<strong>Cyber Safe</strong> (<strong>от 3 000 ₸/мес</strong>) защищает до 5 банковских карт РК от фишинга, взлома аккаунтов и несанкционированных списаний.';
+                    btn = `<button onclick="startWizard('cyber')" class="mt-1 px-3 py-1.5 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-semibold">Оформить Cyber Safe →</button>`;
+                }
+                else if (q.includes('accident') || q.includes('несчаст') || q.includes('травм') || q.includes('жазатайым')) {
+                    reply = '<strong>Accident Safe</strong> (<strong>от 2 000 ₸/мес</strong>) — финансовая поддержка 24/7 при бытовых, дорожных и спортивных травмах с выплатой на карту.';
+                    btn = `<button onclick="startWizard('accident')" class="mt-1 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold">Оформить Accident Safe →</button>`;
+                }
+                else if (q.includes('документ') || q.includes('құжат') || q.includes('нужн')) {
+                    reply = isKz
+                        ? 'Онлайн рәсімдеу үшін тек <strong>ҚР жеке куәлігі (немесе паспорт)</strong> және <strong>ЖСН (ИИН)</strong> қажет. Автокөлік үшін — техпаспорт (СРТС).'
+                        : 'Для базового онлайн-оформления нужны только <strong>удостоверение личности РК (или паспорт)</strong> и <strong>ИИН</strong>. Для Auto Protect дополнительно потребуется техпаспорт авто (СРТС).';
+                }
+                else if (q.includes('исключ') || q.includes('услов') || q.includes('огранич')) {
+                    reply = 'Общие исключения по всем программам: умышленные действия страхователя, события в состоянии опьянения и случаи, наступившие до активации полиса. Детальный список указан на странице каждого продукта.';
+                }
+                else if (q.includes('оформ') || q.includes('шаг') || q.includes('онлайн')) {
+                    reply = 'Оформление проходит в 10 понятных шагов: выбор продукта → параметры → расчёт → сравнение партнёров → ввод ИИН → договор → подписание ЭЦП/SMS → оплата в ₸ → получение e-Полиса в личном кабинете.';
+                    btn = `<button onclick="startWizard()" class="mt-1 px-3 py-1.5 rounded-lg nora-btn-primary text-white text-xs font-semibold">Начать оформление (DEMO) →</button>`;
+                }
+                else {
+                    reply = isKz
+                        ? 'Мен сізге 6 бағыт бойынша көмектесе аламын: <strong>Travel, Health, Home, Auto, Accident, Cyber</strong>. Нақты нені сақтандырғыңыз келеді?'
+                        : 'Я помогу подобрать полис по 6 направлениям: <strong>Travel Protect, Health Basic, Home Protect, Auto Protect, Accident Safe и Cyber Safe</strong>. Напишите, что вы хотите застраховать, или откройте калькулятор!';
+                    btn = `<button onclick="navigateTo('calculator')" class="mt-1 px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold">Открыть калькулятор ₸</button>`;
+                }
+
+                appendNoriMessage('ai', reply, btn);
+            }, 350);
+        }
+
+        // -----------------------------------------------------------
+        // 11. ВСПОМОГАТЕЛЬНЫЕ УВЕДОМЛЕНИЯ (TOAST) И ЗАПУСК
+        // -----------------------------------------------------------
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initStorageData();
+            renderHomeProducts();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
